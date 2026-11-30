@@ -41,7 +41,7 @@ import {
 } from "lucide-react";
 
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/flr-visa-extension/";
-const LAST_REVIEWED = "May 2026";
+const LAST_REVIEWED = "November 2026";
 const AUTHOR = team.find((t) => t.slug === "humaira-anjum")!;
 
 const WHAT_WE_HANDLE = [
