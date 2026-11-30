@@ -63,7 +63,7 @@ export default function ImmigrationDawnRaidsPage() {
           { name: "Immigration Dawn Raids", url: "https://www.abrahamssolicitors.co.uk/immigration-dawn-raids/" },
         ])}
       />
-      <LegalPage eyebrow="Immigration" title="Immigration Dawn Raids: Your Rights and What to Do" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Immigration" title="Immigration Dawn Raids: Your Rights and What to Do" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What an immigration dawn raid is</h2>
         <p>
           A &ldquo;dawn raid&rdquo; is an Immigration Enforcement visit, often made early in the morning, to a home or business &mdash; to question, arrest or detain people suspected of immigration offences, or to carry out a <strong>right-to-work</strong> inspection at a business. Officers may attend with or without a warrant depending on the type of visit.

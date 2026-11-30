@@ -68,7 +68,7 @@ export default function Section120NoticePage() {
           { name: "Section 120 Notice", url: "https://www.abrahamssolicitors.co.uk/section-120-notice/" },
         ])}
       />
-      <LegalPage eyebrow="Immigration" title="What Is a Section 120 Notice? (One-Stop Notice Explained)" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Immigration" title="What Is a Section 120 Notice? (One-Stop Notice Explained)" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What a Section 120 notice is</h2>
         <p>
           A Section 120 notice is what&rsquo;s called a &ldquo;one-stop&rdquo; notice. It&rsquo;s issued under section 120 of the Nationality, Immigration and Asylum Act 2002. When the Home Office sends you one, they&rsquo;re asking you to do something specific &mdash; set out <strong>every reason</strong> you believe you should be allowed to stay in the UK, in a single statement. That includes every ground on which you say a decision to remove you would be unlawful.

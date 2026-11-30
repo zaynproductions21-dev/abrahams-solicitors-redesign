@@ -67,7 +67,7 @@ export default function AsylumCredibilityInterviewPage() {
           { name: "Asylum Credibility Interview", url: "https://www.abrahamssolicitors.co.uk/asylum-credibility-interview/" },
         ])}
       />
-      <LegalPage eyebrow="Asylum" title="The Asylum Substantive Interview and Credibility Assessment" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Asylum" title="The Asylum Substantive Interview and Credibility Assessment" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What the substantive asylum interview is</h2>
         <p>
           After you claim asylum in the UK, the Home Office holds a <strong>substantive interview</strong> &mdash; the main interview where you explain, in detail, why you fear returning to your country and why you need protection.

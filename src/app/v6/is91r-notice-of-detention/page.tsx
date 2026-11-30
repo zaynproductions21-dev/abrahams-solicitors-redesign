@@ -66,7 +66,7 @@ export default function Is91rPage() {
           { name: "IS91R Notice of Detention", url: "https://www.abrahamssolicitors.co.uk/is91r-notice-of-detention/" },
         ])}
       />
-      <LegalPage eyebrow="Immigration" title="IS91R: The Notice of Immigration Detention Explained" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Immigration" title="IS91R: The Notice of Immigration Detention Explained" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What an IS91R is</h2>
         <p>
           The IS91R is the &ldquo;Notice to Detainee &mdash; Reasons for Detention&rdquo;. You&rsquo;ll be given this document when you&rsquo;ve been detained under immigration powers. It sets out:

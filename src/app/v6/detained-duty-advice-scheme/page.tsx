@@ -63,7 +63,7 @@ export default function DdasPage() {
           { name: "Detained Duty Advice Scheme", url: "https://www.abrahamssolicitors.co.uk/detained-duty-advice-scheme/" },
         ])}
       />
-      <LegalPage eyebrow="Immigration" title="The Detained Duty Advice Scheme (DDAS): Free Legal Advice in Immigration Detention" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Immigration" title="The Detained Duty Advice Scheme (DDAS): Free Legal Advice in Immigration Detention" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What the DDAS is</h2>
         <p>
           The Detained Duty Advice Scheme (DDAS) gives people detained in immigration removal centres (IRCs) in England access to <strong>free, independent legal advice</strong>, regardless of means. Immigration solicitors and advisers attend the centre on a rota to provide it.
