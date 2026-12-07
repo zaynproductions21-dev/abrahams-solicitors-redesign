@@ -50,20 +50,61 @@ const FORM_SOURCE = "meta-housing-landing";
 // circuits to the decline screen and never fires a POST.
 type GateState = "ask" | "social" | "unknown" | "private";
 
+const CONSENT_KEY = "abrahams-cookie-consent-v1";
+
+function hasCookieConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem(CONSENT_KEY);
+    if (!raw) return false;
+    return JSON.parse(raw)?.decision === "accepted";
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Fire the Meta Pixel Lead event. Defensive by design:
- *  - no-op unless a Meta Pixel (`window.fbq`) is actually present, so this
- *    ships safely BEFORE the consent-gated pixel is installed;
- *  - fires once, only from the successful-submit path, never on render,
- *    so it can't double-count a gate view or a honeypot bot.
- * When the pixel is installed it MUST be loaded only after consent (PECR),
- * which is the installer's responsibility — not this component's.
+ * Fire the Meta "Lead" conversion — client Pixel + server CAPI, de-duplicated
+ * by a shared `eventId` (council 2026-12-07: PPC Lead + Ads Strategist).
+ * Defensive by design:
+ *  - CONSENT-GATED: nothing fires unless the visitor accepted cookies (PECR).
+ *    The client Pixel is also a no-op unless `window.fbq` is present (it only
+ *    loads post-consent via <MetaPixel/>), so this ships safely before the
+ *    pixel env is configured.
+ *  - Fires once, only from the successful-submit path, never on render, and
+ *    never from the honeypot/decline paths — so the "Lead" event is
+ *    qualified-by-construction (private renters are declined, never submit).
+ *  - CAPI call is fire-and-forget and no-ops server-side until the firm sets
+ *    META_CAPI_ACCESS_TOKEN (DPIA / privacy sign-off is a launch prerequisite).
  */
-function trackMetaLead() {
+function trackMetaLead(
+  eventId: string,
+  pii: { email?: string; phone?: string; firstName?: string; postcode?: string },
+) {
   if (typeof window === "undefined") return;
+  if (!hasCookieConsent()) return;
   const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
   if (typeof fbq === "function") {
-    fbq("track", "Lead", { content_category: "housing-disrepair" });
+    fbq("track", "Lead", { content_category: "housing-disrepair" }, { eventID: eventId });
+  }
+  // Server-side CAPI (hashes PII on the server; no-op without a token).
+  try {
+    void fetch("/api/meta-capi", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        event_id: eventId,
+        event_name: "Lead",
+        source_url: window.location.href,
+        email: pii.email,
+        phone: pii.phone,
+        first_name: pii.firstName,
+        postcode: pii.postcode,
+      }),
+    });
+  } catch {
+    /* fire-and-forget */
   }
 }
 
@@ -354,7 +395,16 @@ export function MetaHousingGateForm() {
               postcode,
               source: "meta-landing",
             });
-            trackMetaLead();
+            const metaEventId =
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `mhl-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            trackMetaLead(metaEventId, {
+              email,
+              phone,
+              firstName: name.trim().split(/\s+/)[0],
+              postcode,
+            });
             setSubmitted(true);
           } catch {
             setError("Something went wrong — please call us instead on 0203 355 9823.");
