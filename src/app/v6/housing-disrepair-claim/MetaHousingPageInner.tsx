@@ -26,12 +26,14 @@
  * Promises are at PARITY with the live page — never stronger (ASA/SRA).
  */
 
+import Link from "next/link";
 import { DynamicCallLink } from "@/components/v6/dynamic-phone";
 import { MetaHousingGateForm } from "@/components/v6/meta-housing-gate-form";
 import { HousingWinsGrid } from "@/components/v6/housing-hero-variants";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { TeamStrip } from "@/components/v6/team-strip";
-import { Phone, ShieldCheck, FileWarning, Scale, CheckCircle2, Star } from "lucide-react";
+import { VERIFIED_REVIEWS, GOOGLE_REVIEWS, REVIEWSOLICITORS } from "@/lib/review-stats";
+import { Phone, ShieldCheck, FileWarning, Scale, CheckCircle2, Star, ArrowRight } from "lucide-react";
 
 // Real, consented clients — same provenance as the live page (council +
 // housing association outcomes only, to match who this page serves).
@@ -67,14 +69,19 @@ export default function MetaHousingPageInner() {
                 repairs still aren&rsquo;t done, we take it up with your landlord
                 and claim the compensation you&rsquo;re owed. No win, no fee.
               </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-                <span className="inline-flex items-center gap-1.5">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <div className="inline-flex items-center gap-1.5">
+                  <span className="flex" aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                    ))}
+                  </span>
+                  <span className="text-sm font-bold text-slate-800">{VERIFIED_REVIEWS.rating.toFixed(1)}</span>
+                  <span className="text-xs text-slate-500">from {VERIFIED_REVIEWS.count} verified reviews</span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
                   <ShieldCheck className="h-4 w-4 text-emerald-600" />
                   SRA-regulated law firm #809071
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Star className="h-4 w-4 text-amber-400 fill-amber-400" />
-                  Typical settlements £1,500–£15,000
                 </span>
               </div>
               {/* Desktop call link — on mobile the sticky bar covers this. */}
@@ -89,6 +96,62 @@ export default function MetaHousingPageInner() {
             <div id="gate" className="scroll-mt-20">
               <MetaHousingGateForm />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── SOCIAL PROOF (lead with it — cold Meta traffic needs trust) ── */}
+      <section className="py-10 lg:py-14 bg-slate-50/60 border-b border-slate-100">
+        <div className="mx-auto max-w-5xl px-4">
+          <div className="text-center max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2">
+              <span className="flex" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="h-5 w-5 text-amber-400 fill-amber-400" />
+                ))}
+              </span>
+              <span className="text-lg font-black text-slate-900">{VERIFIED_REVIEWS.rating.toFixed(1)}</span>
+              <span className="text-sm text-slate-500">from {VERIFIED_REVIEWS.count} verified client reviews</span>
+            </div>
+            <h2 className="mt-3 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              Real tenants. Real outcomes.
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              Don&rsquo;t just take our word for it. Most tenants come to us worn
+              down after months of being ignored by their landlord. Here&rsquo;s
+              how things turned out for them.
+            </p>
+          </div>
+
+          <div className="mt-8 grid md:grid-cols-3 gap-5">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.name} className="rounded-2xl bg-white border border-slate-200 p-5">
+                <div className="flex gap-0.5 mb-2" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
+                  ))}
+                </div>
+                <blockquote className="text-sm text-slate-700 leading-relaxed">&ldquo;{t.text}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-xs font-semibold text-slate-500">
+                  {t.name} &middot; {t.location}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <p className="text-xs text-slate-400 text-center">
+              Verified Reviews {VERIFIED_REVIEWS.rating.toFixed(1)} ({VERIFIED_REVIEWS.count})
+              {" · "}Google {GOOGLE_REVIEWS.rating.toFixed(1)} ({GOOGLE_REVIEWS.count})
+              {" · "}ReviewSolicitors {REVIEWSOLICITORS.rating.toFixed(1)} ({REVIEWSOLICITORS.count})
+            </p>
+            <Link
+              href="/reviews/"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline"
+            >
+              Read all {VERIFIED_REVIEWS.count} verified reviews
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -110,6 +173,10 @@ export default function MetaHousingPageInner() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-sm text-slate-500 max-w-2xl mx-auto leading-relaxed">
+            Everything is handled by a regulated solicitor &mdash; not a call
+            centre. No pressure, and nothing to pay unless you win.
+          </p>
         </div>
       </section>
 
@@ -129,27 +196,6 @@ export default function MetaHousingPageInner() {
       </section>
 
       <TrustBadges />
-
-      {/* ── TESTIMONIALS (outcome proof, not logos) ──────────────── */}
-      <section className="py-10 lg:py-14 bg-slate-50/60 border-y border-slate-100">
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="grid md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="flex gap-0.5 mb-2" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <blockquote className="text-sm text-slate-700 leading-relaxed">&ldquo;{t.text}&rdquo;</blockquote>
-                <figcaption className="mt-3 text-xs font-semibold text-slate-500">
-                  {t.name} &middot; {t.location}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <TeamStrip />
 
