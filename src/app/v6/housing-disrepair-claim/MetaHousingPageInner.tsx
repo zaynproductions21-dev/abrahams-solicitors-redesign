@@ -29,6 +29,7 @@
 import Link from "next/link";
 import { DynamicCallLink } from "@/components/v6/dynamic-phone";
 import { MetaHousingGateForm } from "@/components/v6/meta-housing-gate-form";
+import { MetaPixel } from "@/components/v6/meta-pixel";
 import { HousingWinsGrid } from "@/components/v6/housing-hero-variants";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { TeamStrip } from "@/components/v6/team-strip";
@@ -52,6 +53,8 @@ const STEPS = [
 export default function MetaHousingPageInner() {
   return (
     <main className="bg-white">
+      {/* Consent-gated Meta Pixel — scoped to this Meta landing page only */}
+      <MetaPixel />
       {/* ── HERO + GATE (gate-first) ─────────────────────────────── */}
       <section className="relative bg-white border-b border-slate-100">
         <div className="mx-auto max-w-6xl px-4 py-7 lg:py-12">
