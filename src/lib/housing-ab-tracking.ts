@@ -20,7 +20,7 @@ export async function captureHousingDisrepairLead(opts: {
   variant?: string;
   landlord?: "council" | "ha" | null;
   postcode?: string | null;
-  source: "simple-form" | "exit-intent";
+  source: "simple-form" | "exit-intent" | "meta-landing";
 }): Promise<void> {
   if (typeof window === "undefined") return;
   let consented = false;

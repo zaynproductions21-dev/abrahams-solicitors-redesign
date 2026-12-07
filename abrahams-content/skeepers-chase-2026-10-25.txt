@@ -1,0 +1,39 @@
+To:      kevin.debieve@skeepers.io
+Cc:      carlos.torres@skeepers.io
+From:    contact@abrahamssolicitors.co.uk
+Subject: Re: Verified Reviews — address change saved but not showing on our public certificate page
+
+Hi Kevin,
+
+Following up on my email of 19 October, which I haven't had a reply to. Carlos, I've copied you in case Kevin is away.
+
+The problem is unchanged. Eight days after we corrected our address in the admin, https://www.verified-reviews.co.uk/reviews/abrahamssolicitors.co.uk still publishes the old one.
+
+For the avoidance of doubt, here is what that page serves today in its structured data:
+
+  "streetAddress": "Suite 4, Grove Business Centre, Great Horton Road, Bradford, West Yorkshire,"
+  "postalCode": "BD7 1AH"
+
+Note the trailing comma after "West Yorkshire". That is the artefact of the two mis-mapped fields we fixed on 17 October — "Bradford" had been sitting in Address Suite and "West Yorkshire" in City. Its presence tells us the published record is the original pre-correction data, not a cached re-render of the corrected fields. Something is not propagating from the admin to the public page.
+
+The correct address, which is also our registered office with Companies House and the SRA, is:
+
+  Unit 20, Listerhills Science Park, Campus Road, Bradford BD7 1HR
+
+Could you please either push this through to the public page or tell us who can. If there is a second record we cannot see from our side, we would rather know that than keep re-saving the same form.
+
+Separately, and while you have the record open: we would like the profile to show our London office as well, not only Bradford. The London address is:
+
+  Unit 2c, 9-15 Elthorne Road, London N19 4AJ
+
+Bradford must remain the primary and registered address, since that is what Companies House and the SRA hold and what appears on client documents. London should sit alongside it as a second office. If the certificate page only supports a single address, please tell us that plainly and we will leave it as Bradford rather than keep asking.
+
+I should mention that a Skeepers invoice (F26-10-NRUS-00167) reached us at 8pm on 19 October, the same evening I first reported this. I am not making a billing point, only an ordering one: we are paying for a certificate page that currently publishes the wrong address for a regulated law firm, and we cite that page on our own website as the independent source for our rating. We need it accurate.
+
+If it is easier to resolve on a call, I am happy to do that this week.
+
+Thanks,
+
+Abrahams Solicitors
+Unit 20, Listerhills Science Park, Campus Road, Bradford BD7 1HR
+SRA-regulated firm 809071

@@ -67,7 +67,7 @@ export default function Bail401Page() {
           { name: "Immigration Bail (BAIL401)", url: "https://www.abrahamssolicitors.co.uk/bail401-immigration-bail/" },
         ])}
       />
-      <LegalPage eyebrow="Immigration" title="Immigration Bail and the BAIL401 Application Explained" lastUpdated="5 June 2026">
+      <LegalPage eyebrow="Immigration" title="Immigration Bail and the BAIL401 Application Explained" lastUpdated="5 June 2026" reviewedBy="imran-shah">
         <h2>What immigration bail and BAIL401 are</h2>
         <p>
           If you are detained under immigration powers, you can apply to be released on <strong>immigration bail</strong>. The BAIL401 is the application form used to apply for bail to the First-tier Tribunal (Immigration and Asylum Chamber).

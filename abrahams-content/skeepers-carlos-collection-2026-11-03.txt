@@ -1,0 +1,51 @@
+To:      carlos.torres@skeepers.io
+From:    contact@abrahamssolicitors.co.uk
+Subject: Re: Verified Reviews x Abrahams Solicitors — collection was never configured
+
+Hi Carlos,
+
+Thank you for pointing us to Publication > My Brand certificate. That was the problem: we had been editing under Admin > My account and assumed it was the published record. We have now corrected it there and clicked Publish.
+
+Three things following on from that.
+
+1. The public page has not updated.
+
+The editor now holds the correct details and the preview shows them, but https://www.verified-reviews.co.uk/reviews/abrahamssolicitors.co.uk is still serving the old address roughly half an hour after publishing:
+
+  "streetAddress": "Suite 4, Grove Business Centre, Great Horton Road, Bradford, West Yorkshire,"
+  "postalCode": "BD7 1AH"
+
+The saved record reads:
+
+  Unit 20, Listerhills Science Park, Campus Road
+  Bradford, BD7 1HR
+
+Could you confirm whether that is a cache that will clear on its own, and flush it if not?
+
+2. Our review collection appears never to have been set up, and this is the one that matters.
+
+The dashboard shows "We have detected an order collect loss", Collected Reviews at 0, and Brand Rating as a dash. Going into Collection > Order retrieval, every option — SFTP, API and CSV — sits behind this message:
+
+  "Wait for your advisor to set up the collection. Please complete the collection
+   configuration with your Skeepers consultant. He or she will guide you through
+   this step during your onboarding appointment."
+
+So as far as we can tell, no review requests have ever been sent. Our 97 reviews all date from the launch period in November 2025 and the number has not moved since.
+
+We think this step was missed when Kevin left. Could you book the onboarding session to finish it, or tell us what you need from us to get it running? We would prefer to start with CSV if that is the quickest route, and move to API later.
+
+This matters more to us than the address. We are actively trying to grow our review volume, and we have been paying for a collection service that has not been collecting.
+
+3. The London profile.
+
+Please do send the quote. Useful things to know: the price and contract term, whether London reviews would be collected and displayed separately from Bradford, and whether that profile gets its own certificate page and address.
+
+4. Review Sharing — we will pass, thank you.
+
+As we understand it, clients who leave a positive review are then invited to share it on Google. Inviting only the satisfied ones to post publicly is review gating, which Google's policies prohibit, and the enforcement risk falls on the Google profile we are trying to improve. We would rather ask every client, which is what we are putting in place.
+
+Thanks for picking this up.
+
+Abrahams Solicitors
+Unit 20, Listerhills Science Park, Campus Road, Bradford BD7 1HR
+SRA-regulated firm 809071 · ABRAHAMS (YORKSHIRE) LTD, company 12942685

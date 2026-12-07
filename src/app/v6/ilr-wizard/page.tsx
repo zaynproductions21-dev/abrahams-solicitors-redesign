@@ -29,7 +29,7 @@ import {
 } from "lucide-react";
 
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/ilr-wizard/";
-const LAST_REVIEWED = "May 2026";
+const LAST_REVIEWED = "November 2026";
 const AUTHOR = team.find((t) => t.slug === "imran-shah")!;
 
 const ILR_FAQS = [

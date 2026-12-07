@@ -1,0 +1,25 @@
+To:      carlos.torres@skeepers.io
+From:    contact@abrahamssolicitors.co.uk
+Subject: Re: Verified Reviews x Abrahams Solicitors
+
+Hi Carlos,
+
+Thank you — that explains it. We had been editing under Admin > My account and assumed that was the published record, so the correction never reached the certificate page.
+
+Could I ask you to apply the change at your end, under Publication > My Brand certificate? We are having trouble getting into the admin, and this has now been showing the wrong address since 17 October.
+
+The correct address, which is our registered office with both Companies House (company 12942685) and the SRA (firm 809071), is:
+
+  Unit 20, Listerhills Science Park, Campus Road, Bradford BD7 1HR
+
+One thing worth flagging so it does not repeat: on the form we used, "Bradford" had been entered in Address Suite and "West Yorkshire" in City. That is what produced the malformed line currently published, which still reads "Suite 4, Grove Business Centre, Great Horton Road, Bradford, West Yorkshire,, Bradford BD7 1AH" with the double comma. Bradford belongs in City, and West Yorkshire is not needed at all.
+
+On the London office: understood that the certificate page carries one address only. Please do send the quote for a separate London profile. Useful things to know before we decide: the price and contract term, whether London reviews would be collected and displayed entirely separately from Bradford, and whether that profile gets its own certificate page and address.
+
+On Review Sharing, thank you, but we will pass. As I understand it, clients who leave a positive review are then invited to share it on Google. Inviting only the satisfied ones to post publicly is review gating, which Google's policies prohibit, and the risk of enforcement falls on the Google profile we are trying to improve. We would rather grow that rating by asking every client, which we are putting in place separately.
+
+Thanks for picking this up.
+
+Abrahams Solicitors
+Unit 20, Listerhills Science Park, Campus Road, Bradford BD7 1HR
+SRA-regulated firm 809071 · ABRAHAMS (YORKSHIRE) LTD, company 12942685

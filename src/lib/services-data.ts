@@ -19,8 +19,12 @@ export interface ServicePage {
   parentHref?: string;
 }
 
-/** Default last-reviewed date for slug-template pages. */
-export const DEFAULT_LAST_REVIEWED = "May 2026";
+/** Default last-reviewed date for slug-template pages.
+ * Nov 2026 currency review: spouse-visa minimum income requirement confirmed still
+ * £29,000 (the £38,700 rise never took effect; House of Commons Library, Mar 2026,
+ * confirms no change). Core statutory framework (Appendix FM, BNA 1981, Immigration
+ * Act 1971/2016) unchanged. Firm's own fixed fees to be confirmed current by the firm. */
+export const DEFAULT_LAST_REVIEWED = "November 2026";
 
 /** Per-service author + statutory metadata mapped from the Content Quality
  * council review (May 2026). Drives author byline, "Last reviewed" date and

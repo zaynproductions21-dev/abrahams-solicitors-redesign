@@ -33,7 +33,7 @@ import {
   Scale, Sparkles, Calendar,
 } from "lucide-react";
 
-const LAST_REVIEWED = "May 2026";
+const LAST_REVIEWED = "November 2026";
 const AUTHOR = team.find(t => t.slug === "imran-shah")!;
 
 type Option = { value: string; label: string; helper?: string };

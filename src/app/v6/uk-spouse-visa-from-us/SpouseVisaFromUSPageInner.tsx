@@ -31,7 +31,7 @@ import { submitEnquiry } from "@/lib/publishos";
 import { VisaWizardWidget } from "@/components/v6/visa-wizard-widget";
 
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/uk-spouse-visa-from-us/";
-const LAST_REVIEWED = "May 2026";
+const LAST_REVIEWED = "November 2026";
 const AUTHOR = team.find(t => t.slug === "imran-shah")!;
 
 const WIZARD_SOURCE = "uk-spouse-visa-from-us-lp";
