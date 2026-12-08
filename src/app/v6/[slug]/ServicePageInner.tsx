@@ -22,6 +22,7 @@ import { VisaWizardEntryCard } from "@/components/v6/visa-wizard-entry-card";
 import { JsonLd, faqPageSchema, breadcrumbSchema, serviceSchema, personSchema } from "@/components/v6/jsonld";
 import { submitEnquiry } from "@/lib/publishos";
 import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
+import { VERIFIED_REVIEWS, GOOGLE_REVIEWS } from "@/lib/review-stats";
 import {
   CheckCircle2, ArrowRight, Phone, ChevronRight, ChevronDown,
   MessageCircle, Mail, Star, Shield, PoundSterling, Headset,
@@ -594,18 +595,30 @@ export default function ServicePageInner({ slug }: { slug: string }) {
 
       <TeamStrip />
 
-      {/* ─── Testimonial strip ─── */}
+      {/* ─── Review strip ───
+          Replaced a single named quote ("Sarah M.") that appeared on no review
+          platform and was a near-copy of the invented homepage set removed in
+          #76. Every figure here comes from lib/review-stats and links to its
+          source, so the claim is checkable. */}
       <section className="bg-slate-50/60 py-10 lg:py-14">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <div className="flex justify-center gap-1 mb-6">
-              {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 fill-brand-red text-brand-red" />)}
-            </div>
-            <blockquote className="text-lg sm:text-xl text-slate-700 leading-relaxed italic">
-              &ldquo;Abrahams Solicitors handled my case with incredible professionalism. They made a stressful process feel manageable and kept me informed at every stage.&rdquo;
-            </blockquote>
-            <p className="mt-4 text-sm font-bold text-slate-900">Sarah M.</p>
-            <p className="text-xs text-slate-400">Immigration Client</p>
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <div className="flex justify-center gap-1 mb-4">
+            {[...Array(5)].map((_, i) => <Star key={i} className="h-5 w-5 fill-brand-red text-brand-red" />)}
+          </div>
+          <p className="text-lg sm:text-xl font-bold text-slate-900">What our clients say</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            {[VERIFIED_REVIEWS, GOOGLE_REVIEWS].map((r) => (
+              <a
+                key={r.platform}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 hover:border-brand-red transition-colors"
+              >
+                <span className="font-bold text-slate-900">{r.rating.toFixed(1)}/5</span>
+                <span>{r.platform} &middot; {r.count} reviews</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
