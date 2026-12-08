@@ -28,6 +28,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { HoneypotInput } from "@/components/v6/honeypot-input";
 import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { VisaWizardWidget } from "@/components/v6/visa-wizard-widget";
 
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/uk-spouse-visa-from-us/";
@@ -286,6 +287,7 @@ function SpouseVisaFromUSInlineForm() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
   const startedRef = useRef(false);
 
@@ -316,7 +318,7 @@ function SpouseVisaFromUSInlineForm() {
       phone,
       service: "[LP] UK Spouse Visa from US",
       case: caseDetail,
-    }, spam.payload());
+    }, spam.payload(), undefined, { marketingOptIn });
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -408,6 +410,7 @@ function SpouseVisaFromUSInlineForm() {
       <MsclkidField />
       <UtmFields />
 
+      <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
       <button
         type="submit"
         disabled={!valid || submitting}

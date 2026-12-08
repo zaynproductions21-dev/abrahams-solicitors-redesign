@@ -14,6 +14,7 @@ import {
 import { HoneypotInput } from "@/components/v6/honeypot-input";
 import { useSpamGuard } from "@/lib/spam-client";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { pushFormSubmit } from "@/lib/tracking";
 
 /**
@@ -91,6 +92,7 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
   const [email, setEmail] = useState("");
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   const field =
@@ -138,6 +140,8 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
                 case: query,
               },
               spam.payload(),
+              undefined,
+              { marketingOptIn },
             );
             window.location.href = `/thank-you/`;
           }}
@@ -181,6 +185,7 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
             required
           />
 
+          <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
           <button
             type="submit"
             disabled={busy}

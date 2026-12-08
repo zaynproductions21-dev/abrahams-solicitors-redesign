@@ -31,6 +31,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { pushWizardEvent } from "@/lib/wizard-events";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { team } from "@/lib/team";
 import type { Answers, Confidence, RouteResult, RouteTone, WizardConfig } from "@/lib/wizards/types";
 import {
@@ -83,6 +84,7 @@ export function WizardWidget({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   const setAnswer = (id: string, value: string) =>
@@ -148,7 +150,7 @@ export function WizardWidget({
       },
       spam.payload(),
       undefined,
-      { wizardType: config.wizardType },
+      { wizardType: config.wizardType, marketingOptIn },
     );
     setSubmitting(false);
     setSubmitted(true);
@@ -412,6 +414,7 @@ export function WizardWidget({
               className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red"
             />
 
+            <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
             <div className="flex gap-2 pt-2">
               <Button
                 type="button"

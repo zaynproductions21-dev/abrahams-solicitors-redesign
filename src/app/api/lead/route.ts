@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isSpamSubmission } from "@/lib/spam";
 import { sendEnquiryEmails, sendSyncFailureAlert } from "@/lib/email";
+import { appendEnquiry, ENQUIRIES_HOUSING, ENQUIRIES_IMMIGRATION } from "@/lib/publishos-db";
+import { MARKETING_OPT_IN_TEXT } from "@/lib/marketing-consent";
 
 const SALESHUB_ENDPOINT = "https://app.saleshubcloud.com/api/webhook/form-submission";
-const PUBLISHOS_DB_IMMIGRATION = "https://publishos-eosin.vercel.app/api/db/abrahams_enquiries";
-const PUBLISHOS_DB_HOUSING = "https://publishos-eosin.vercel.app/api/db/abrahams_housing_enquiries";
 
 /**
  * Mirror the lead into PublishOS Redis. Housing-disrepair sources go into a
@@ -26,30 +26,35 @@ async function saveToPublishOS(
   const id = saleshubLeadId && saleshubLeadId.trim()
     ? saleshubLeadId.trim()
     : crypto.randomUUID();
-  const url = isHousingDisrepair ? PUBLISHOS_DB_HOUSING : PUBLISHOS_DB_IMMIGRATION;
-  try {
-    const existingRes = await fetch(url, { cache: "no-store" });
-    const existing = existingRes.ok ? await existingRes.json() : [];
-    const updated = [
-      ...(Array.isArray(existing) ? existing : []),
-      {
-        id,
-        submitted_at: new Date().toISOString(),
-        ...payload,
-        // Audit metadata — added 2026-06-01 after the Daniel Moreschi
-        // incident. Makes orphan detection trivial: any mirror row with
-        // saleshub_synced === false never reached the CRM.
-        saleshub_synced: saleshubSyncContext.synced,
-        saleshub_status: saleshubSyncContext.status ?? null,
-        ...(saleshubSyncContext.error ? { saleshub_error: saleshubSyncContext.error } : {}),
-      },
-    ];
-    await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updated),
-    });
-  } catch {}
+  const collection = isHousingDisrepair ? ENQUIRIES_HOUSING : ENQUIRIES_IMMIGRATION;
+
+  // One POST of one record. This used to GET the whole collection, concat, and
+  // POST it back — and because that POST replaces the collection, a read that
+  // failed for any reason meant every enquiry the firm had ever received was
+  // replaced by this one. See src/lib/publishos-db.ts.
+  const result = await appendEnquiry(collection, {
+    id,
+    submitted_at: new Date().toISOString(),
+    ...payload,
+    // Audit metadata — added 2026-06-01 after the Daniel Moreschi
+    // incident. Makes orphan detection trivial: any mirror row with
+    // saleshub_synced === false never reached the CRM.
+    saleshub_synced: saleshubSyncContext.synced,
+    saleshub_status: saleshubSyncContext.status ?? null,
+    ...(saleshubSyncContext.error ? { saleshub_error: saleshubSyncContext.error } : {}),
+  });
+
+  // The mirror is not the system of record, so a failure here never fails the
+  // submission — but it is not swallowed either. A mirror row that never
+  // arrives is a lead the offline-conversion pipelines and the daily
+  // health-check will never see, which is worth one line in the log.
+  if (!result.ok) {
+    console.error(
+      "[lead] mirror write to %s failed (status %s): %s — lead id %s",
+      collection, result.status ?? "network", result.detail, id,
+    );
+  }
+
   // Always return the id we attempted to save under — even if the mirror
   // write itself failed — so the sync-failure alert email can include it
   // for the duty solicitor to look up later.
@@ -154,6 +159,19 @@ export async function POST(req: NextRequest) {
     ? landlordTypeRaw
     : "";
 
+  // Marketing opt-in (2026-12-08). Only recorded when the form showed the box:
+  // true = ticked, false = left unticked. Written as fields AND as a line in
+  // the enquiry message, so the consent record survives even if the SalesHub
+  // webhook ignores fields it does not know.
+  const marketingOptIn = typeof body.marketing_opt_in === "boolean" ? body.marketing_opt_in : undefined;
+  const consentAt = new Date().toISOString();
+  const consentLine =
+    marketingOptIn === undefined
+      ? ""
+      : marketingOptIn
+        ? `\n\nMarketing consent: YES. Ticked "${MARKETING_OPT_IN_TEXT}" on ${body.pageUrl ?? "the website"} at ${consentAt}.`
+        : `\n\nMarketing consent: NO. The box was shown and left unticked. Do not send marketing.`;
+
   const saleshubPayload = {
     firstName: body.firstName ?? body.name?.split(" ")[0] ?? "",
     lastName: body.lastName ?? body.name?.split(" ").slice(1).join(" ") ?? "",
@@ -162,7 +180,7 @@ export async function POST(req: NextRequest) {
     source: body.source ?? "website_form",
     subject: body.subject ?? body.service ?? "Website enquiry",
     serviceLine: body.serviceLine ?? body.service ?? "",
-    message: body.message ?? body.case ?? "",
+    message: ((body.message ?? body.case ?? "") + consentLine).trim(),
     pageUrl: body.pageUrl ?? "",
     // Click IDs sent under both the short legacy name AND the SalesHub Cloud
     // canonical column name (`source_click_id`, `source_traffic_source`) so
@@ -192,6 +210,13 @@ export async function POST(req: NextRequest) {
     // `source_landlord_type` alias so SalesHub routing / reporting can
     // pick up whichever column is wired.
     ...(landlordType ? { landlord_type: landlordType, source_landlord_type: landlordType } : {}),
+    ...(marketingOptIn === undefined
+      ? {}
+      : {
+          marketing_opt_in: marketingOptIn,
+          source_marketing_opt_in: marketingOptIn,
+          ...(marketingOptIn ? { marketing_consent_text: MARKETING_OPT_IN_TEXT, marketing_consent_at: consentAt } : {}),
+        }),
   };
 
   const results = { saleshub: false, backup: false };

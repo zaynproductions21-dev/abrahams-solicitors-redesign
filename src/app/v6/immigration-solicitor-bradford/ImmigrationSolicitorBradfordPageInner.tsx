@@ -11,6 +11,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { pushWizardEvent } from "@/lib/wizard-events";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { team } from "@/lib/team";
 import {
   JsonLd,
@@ -150,6 +151,7 @@ function HeroForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [started, setStarted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   function markStarted() {
@@ -177,6 +179,8 @@ function HeroForm() {
         case: `Bradford LP consultation request. Matter: ${matter || "(not specified)"}.`,
       },
       spam.payload(),
+      undefined,
+      { marketingOptIn },
     );
     setSubmitting(false);
     setSubmitted(true);
@@ -263,6 +267,7 @@ function HeroForm() {
           <option value="refusal-appeal">Visa Refusal / Appeal</option>
           <option value="other">Other / Not Sure</option>
         </select>
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button
           type="submit"
           disabled={submitting}

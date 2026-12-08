@@ -10,6 +10,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { HoneypotInput } from "@/components/v6/honeypot-input";
 import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 
 /**
  * Generic 3-step visa qualifier — used by both /uk-dependent-child-visa/
@@ -91,6 +92,7 @@ export function VisaQualifier({
   const [postcode, setPostcode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<Indicator | null>(null);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   // GTM telemetry — same canonical event taxonomy as the rest of the
@@ -137,7 +139,7 @@ export function VisaQualifier({
       phone,
       service,
       case: caseDetail,
-    }, spam.payload());
+    }, spam.payload(), undefined, { marketingOptIn });
     setSubmitting(false);
     setSubmitted(indicator);
   }
@@ -284,6 +286,7 @@ export function VisaQualifier({
               </div>
               <input value={postcode} onChange={e => setPostcode(e.target.value.toUpperCase())} placeholder="Postcode" required className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red" maxLength={10} />
 
+              <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
               <div className="flex gap-2 pt-2">
                 <Button type="button" variant="outline" onClick={() => setStep(2)} className="rounded-lg h-12 px-3 border-slate-200 text-slate-700 shrink-0">
                   <ArrowLeft className="h-4 w-4" />

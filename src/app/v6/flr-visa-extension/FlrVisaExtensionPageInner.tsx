@@ -28,6 +28,7 @@ import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field
 import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import {
   JsonLd, faqPageSchema, breadcrumbSchema, speakableSchema, personSchema,
   legalServiceWithCatalogSchema,
@@ -132,6 +133,7 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
   const [scenario, setScenario] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   async function onSubmit(e: React.FormEvent) {
@@ -149,6 +151,8 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
         case: `Visa scenario: ${scenario || "(not specified)"}`,
       },
       spam.payload(),
+      undefined,
+      { marketingOptIn },
     );
     setSubmitting(false);
     setSubmitted(true);
@@ -235,6 +239,7 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
           <option value="brp-renewal">BRP renewal only</option>
           <option value="other">Other / not sure</option>
         </select>
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button
           type="submit"
           disabled={!firstName || !email || !phone || submitting}
