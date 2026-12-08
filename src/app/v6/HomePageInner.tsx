@@ -14,6 +14,8 @@ import { SlotImage } from "@/components/slot-image";
 import { useSpamGuard } from "@/lib/spam-client";
 import { submitEnquiry } from "@/lib/publishos";
 import { JsonLd, faqPageSchema } from "@/components/v6/jsonld";
+import { SkeepersListWidget } from "@/components/v6/skeepers-list-widget";
+import { VERIFIED_REVIEWS, GOOGLE_REVIEWS } from "@/lib/review-stats";
 import {
   Phone, Star, Scale, Home, ArrowRight, MapPin,
   Clock, Award, MessageCircle, Mail,
@@ -75,15 +77,6 @@ const services = [
     description: "Naturalisation, registration, dual citizenship. We guide you through every step of securing your right to stay.",
     href: "/british-citizenship/", price: "From £240*",
   },
-];
-
-const testimonials = [
-  { text: "Abrahams handled my spouse visa with incredible professionalism. They made a stressful process feel manageable and kept me informed at every stage.", author: "Sarah M.", role: "Immigration Client", rating: 5 },
-  { text: "After months of damp and mould, Abrahams helped me get proper compensation from my landlord. Thorough, responsive, and they genuinely cared.", author: "James T.", role: "Housing Client", rating: 5 },
-  { text: "Adam helped me through my British citizenship application after 12 years in the UK. The whole process was smooth and stress-free.", author: "Fatima A.", role: "Citizenship Client", rating: 5 },
-  { text: "From the first call I felt reassured. My solicitor explained everything in plain English and the fixed fee meant no nasty surprises.", author: "Mohammed R.", role: "Immigration Client", rating: 5 },
-  { text: "They took on my housing case on no win no fee and won me over £4,000 in compensation. I wish I had contacted them sooner.", author: "Lisa D.", role: "Housing Client", rating: 5 },
-  { text: "Professional, empathetic, and efficient. My ILR application was approved first time. Could not recommend them enough.", author: "Priya K.", role: "Immigration Client", rating: 5 },
 ];
 
 const faqs = [
@@ -439,60 +432,51 @@ export default function HomePageInner() {
         </div>
       </section>
 
-      {/* ─── Testimonials Grid ─── Skeepers aggregate + 6 review cards */}
+      {/* ─── Client reviews ───
+          Real reviews only, rendered live by the independent Verified Reviews
+          (Skeepers) widget. This slot used to carry six named "testimonials"
+          (Sarah M., Priya K. and others) that appear on no review platform
+          and carried outcome claims; invented reviews on an SRA-regulated
+          firm's homepage are a conduct problem, so they were removed on
+          2026-12-08. The rating figures come from lib/review-stats.ts so they
+          cannot drift from the rest of the site. */}
       <section className="py-14 lg:py-20 bg-slate-50/60">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          {/* Aggregate score bar */}
           <div className="text-center mb-10">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">What Our Clients Say</h2>
-            <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 max-w-full bg-white border border-slate-200 rounded-2xl px-4 sm:px-5 py-3 shadow-sm">
-              <div className="flex gap-0.5">
-                {[0,1,2,3,4].map(i => (
-                  <Star key={i} className="h-5 w-5 fill-brand-red text-brand-red" />
-                ))}
-              </div>
-              <span className="text-2xl font-black text-slate-900">4.9</span>
-              <span className="text-sm text-slate-500">from <span className="font-bold text-slate-700">97 verified reviews</span></span>
-              <Link
-                href="/reviews/"
-                className="ml-1 text-[11px] font-semibold text-brand-red hover:underline"
-              >
-                Verified Reviews →
-              </Link>
+            <p className="mt-3 text-sm text-slate-500 max-w-xl mx-auto leading-relaxed">
+              Every review below is published by Verified Reviews, an independent platform. We can reply to a review but cannot edit or remove one.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              {[VERIFIED_REVIEWS, GOOGLE_REVIEWS].map((src) => (
+                <a
+                  key={src.platform}
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 max-w-full bg-white border border-slate-200 rounded-2xl px-4 py-2.5 shadow-sm hover:border-brand-red/40"
+                >
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-widest">{src.platform}</span>
+                  <Star className="h-4 w-4 fill-brand-red text-brand-red" />
+                  <span className="text-lg font-black text-slate-900">{src.rating}</span>
+                  <span className="text-sm text-slate-500">from <span className="font-bold text-slate-700">{src.count}</span></span>
+                </a>
+              ))}
             </div>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
-              <div key={t.author} className="bg-white rounded-xl border border-slate-100 p-6">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-brand-red/8 flex items-center justify-center text-brand-red font-bold text-xs">
-                    {t.author.split(" ").map(n => n[0]).join("")}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-slate-900">{t.author}</p>
-                    <p className="text-xs text-slate-400">{t.role}</p>
-                  </div>
-                  {/* Verified badge */}
-                  <div className="ml-auto flex items-center gap-1 text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                    <MessageCircle className="h-2.5 w-2.5" />
-                    Verified
-                  </div>
-                </div>
-                <div className="flex gap-0.5 mb-3">
-                  {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-brand-red text-brand-red" />
-                  ))}
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed">{t.text}</p>
-              </div>
-            ))}
+          {/* The list widget renders ~2,250px: ~800px of summary, search and
+              filters, then ~265px per review. Capped to show the first three
+              reviews (measured 2026-12-08); the full list lives on /reviews/. */}
+          <div className="relative min-w-0 max-h-[1590px] overflow-hidden">
+            <SkeepersListWidget fallbackUrl={VERIFIED_REVIEWS.url} />
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-50 to-transparent" />
           </div>
           <div className="mt-8 text-center">
             <Link
               href="/reviews/"
               className="inline-flex items-center gap-2 text-sm font-bold text-brand-red hover:underline"
             >
-              Read all 97 verified reviews <ArrowRight className="h-4 w-4" />
+              Read all {VERIFIED_REVIEWS.count} verified reviews <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
