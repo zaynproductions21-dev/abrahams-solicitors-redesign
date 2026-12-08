@@ -2,27 +2,54 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 
 /**
- * Meta Conversions API (server-side) for the housing-disrepair Meta test.
+ * Meta Conversions API (server-side) — multi-dataset.
  *
- * WHY (council 2026-12-07): the PPC Lead + Ads Strategist require a clean,
+ * WHY (council 2026-12-07/08): the PPC Lead + Ads Strategist require a clean,
  * de-duplicated conversion signal to bid to — client Pixel + server CAPI
- * sharing one `event_id`. This fires ONLY on a successful council/HA submit
- * (tenure-screened by construction; private renters are declined on-page and
- * never reach this), so the "Lead" event is qualified-by-construction.
+ * sharing one `event_id`. This fires ONLY on a successful qualified submit, so
+ * the "Lead" event is qualified-by-construction.
  *
- * PRIVACY / DPIA (Imran Shah signed off the data basis 2026-12-07):
+ * DATASETS — CAPI access tokens are DATASET-SCOPED, so each Meta dataset needs
+ * its OWN token. The request body's `dataset` field selects which:
+ *  - "housing" (DEFAULT when omitted) → Housing Disrepair dataset. Token
+ *    META_CAPI_ACCESS_TOKEN, pixel META_PIXEL_ID / NEXT_PUBLIC_META_PIXEL_ID.
+ *    (The housing Meta form sends no `dataset`, so it keeps hitting this path
+ *    unchanged.)
+ *  - "immigration" → Adequate-Maintenance / Partner-Visa dataset. Token
+ *    META_CAPI_ACCESS_TOKEN_IMMIGRATION, pixel NEXT_PUBLIC_META_PIXEL_ID_IMMIGRATION.
+ *    IMPORTANT: do NOT reuse the housing token here — a token minted for one
+ *    dataset cannot send to another.
+ *
+ * PRIVACY / DPIA: housing basis signed off 2026-12-07; immigration scope
+ * cleared by the firm (Imran) 2026-12-08.
  *  - PII is hashed with SHA-256 on THIS server before anything leaves it;
  *    raw email/phone never go to Meta.
- *  - SAFE NO-OP until BOTH META_CAPI_ACCESS_TOKEN and the pixel id are set in
- *    env — mirrors the SalesHub key pattern. On preview/local with no token it
- *    returns { ok: true, skipped: true } and sends nothing to Meta.
- *  - The written DPIA + privacy-notice line covering ad-platform matching is a
- *    LAUNCH PREREQUISITE, tracked separately.
+ *  - SAFE NO-OP per dataset until BOTH that dataset's token and pixel id are
+ *    set in env. Returns { ok: true, skipped: true } and sends nothing.
  */
 
-const ACCESS_TOKEN = process.env.META_CAPI_ACCESS_TOKEN || ''
-const PIXEL_ID = process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID || ''
 const GRAPH_VERSION = 'v21.0'
+
+type DatasetKey = 'housing' | 'immigration'
+
+type DatasetConfig = { pixelId: string; token: string; category: string; leadType: string }
+
+function datasetConfig(key: DatasetKey): DatasetConfig {
+  if (key === 'immigration') {
+    return {
+      pixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID_IMMIGRATION || '',
+      token: process.env.META_CAPI_ACCESS_TOKEN_IMMIGRATION || '',
+      category: 'immigration',
+      leadType: 'partner-visa-adequate-maintenance',
+    }
+  }
+  return {
+    pixelId: process.env.META_PIXEL_ID || process.env.NEXT_PUBLIC_META_PIXEL_ID || '',
+    token: process.env.META_CAPI_ACCESS_TOKEN || '',
+    category: 'housing-disrepair',
+    leadType: 'qualified-social-tenant',
+  }
+}
 
 function sha256(value: string | undefined | null): string | undefined {
   if (!value) return undefined
@@ -49,9 +76,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false, error: 'bad_json' }, { status: 400 })
   }
 
-  // Safe no-op before the firm provisions the token / pixel id.
+  // Dataset selection — default to housing when omitted so the existing
+  // housing Meta form (which sends no `dataset`) is unaffected.
+  const datasetKey: DatasetKey = body.dataset === 'immigration' ? 'immigration' : 'housing'
+  const { pixelId: PIXEL_ID, token: ACCESS_TOKEN, category, leadType } = datasetConfig(datasetKey)
+
+  // Safe no-op before THIS dataset's token / pixel id are provisioned.
   if (!ACCESS_TOKEN || !PIXEL_ID) {
-    return NextResponse.json({ ok: true, skipped: true, reason: 'capi_not_configured' })
+    return NextResponse.json({ ok: true, skipped: true, reason: 'capi_not_configured', dataset: datasetKey })
   }
 
   const eventId = typeof body.event_id === 'string' ? body.event_id : undefined
@@ -83,8 +115,8 @@ export async function POST(req: NextRequest) {
         ...(sourceUrl ? { event_source_url: sourceUrl } : {}),
         user_data: userData,
         custom_data: {
-          content_category: 'housing-disrepair',
-          lead_type: 'qualified-social-tenant',
+          content_category: category,
+          lead_type: leadType,
         },
       },
     ],
