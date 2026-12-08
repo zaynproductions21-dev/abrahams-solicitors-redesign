@@ -32,7 +32,7 @@
 
 import Link from "next/link";
 import { DynamicCallLink } from "@/components/v6/dynamic-phone";
-import { MetaPixel, metaTrack, metaTrackCustom } from "@/components/v6/meta-pixel";
+import { MetaPixel, metaTrackCustom } from "@/components/v6/meta-pixel";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { TeamStrip } from "@/components/v6/team-strip";
 import {
@@ -153,7 +153,7 @@ export default function AdequateMaintenanceClaimPageInner() {
         source={META_SOURCE}
         leadService={LEAD_SERVICE}
         onCalculatorStart={() => metaTrackCustom("CalculatorStart")}
-        onLead={() => metaTrack("Lead")}
+        metaCapiDataset="immigration"
       />
 
       {/* ── SOCIAL PROOF (real aggregate stats only) ─────────────── */}

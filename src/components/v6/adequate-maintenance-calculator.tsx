@@ -49,6 +49,57 @@ export const LAST_REVIEWED = "June 2026";
 export const RATES_AS_OF = "April 2026";
 export const AUTHOR = team.find((t) => t.slug === "humaira-anjum")!;
 
+// ─── Meta "Lead" conversion (deduped client Pixel + server CAPI) ──────────
+// Only fires when a page opts in via `metaCapiDataset` (the noindex Meta LP).
+// The organic page never passes it, so nothing is sent from there. Mirrors the
+// housing gate form: consent-gated (PECR), fires once on a genuine qualified
+// submit, client + server share one eventID for de-duplication, and the whole
+// thing is a safe no-op until the consent'd pixel is live and (server-side)
+// the dataset's CAPI token is set.
+const CONSENT_KEY = "abrahams-cookie-consent-v1";
+
+function hasCookieConsent(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem(CONSENT_KEY);
+    if (!raw) return false;
+    return JSON.parse(raw)?.decision === "accepted";
+  } catch {
+    return false;
+  }
+}
+
+function fireMetaLead(
+  dataset: "immigration",
+  eventId: string,
+  pii: { email?: string; phone?: string; firstName?: string },
+) {
+  if (typeof window === "undefined") return;
+  if (!hasCookieConsent()) return;
+  const fbq = (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq;
+  if (typeof fbq === "function") {
+    fbq("track", "Lead", { content_category: dataset }, { eventID: eventId });
+  }
+  try {
+    void fetch("/api/meta-capi", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        dataset,
+        event_id: eventId,
+        event_name: "Lead",
+        source_url: window.location.href,
+        email: pii.email,
+        phone: pii.phone,
+        first_name: pii.firstName,
+      }),
+    });
+  } catch {
+    /* fire-and-forget */
+  }
+}
+
 // ─── Calculator data ────────────────────────────────────────────────────
 //
 // Income Support rates verified against the DWP "Benefit and pension rates
@@ -262,11 +313,14 @@ function ConsultationForm({
   source,
   leadService,
   onLead,
+  metaCapiDataset,
 }: {
   verdict: "pass" | "marginal" | "fail" | "solicitor" | null;
   source: string;
   leadService: string;
   onLead?: () => void;
+  /** When set (Meta LP only), fire the deduped Meta "Lead" (client + CAPI). */
+  metaCapiDataset?: "immigration";
 }) {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -300,6 +354,17 @@ function ConsultationForm({
     // after a genuine qualified submit, never on page view — the qualified
     // Lead is the campaign's reporting/kill metric, not its bid target.
     onLead?.();
+    if (metaCapiDataset) {
+      const eventId =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : `aml-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      fireMetaLead(metaCapiDataset, eventId, {
+        email,
+        phone,
+        firstName: firstName.trim().split(/\s+/)[0],
+      });
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -422,6 +487,7 @@ export function AdequateMaintenanceCalculatorWidget({
   leadService = "[LP] Adequate Maintenance Calculator",
   onCalculatorStart,
   onLead,
+  metaCapiDataset,
 }: {
   /** CRM source tag. Meta variant passes a meta-scoped tag for routing/attribution. */
   source?: string;
@@ -431,6 +497,8 @@ export function AdequateMaintenanceCalculatorWidget({
   onCalculatorStart?: () => void;
   /** Fires on a genuine qualified consultation submit — the reporting/kill event. */
   onLead?: () => void;
+  /** Meta LP only: fire the deduped Meta "Lead" (client Pixel + server CAPI) for this dataset. */
+  metaCapiDataset?: "immigration";
 }) {
   const [sponsorBenefit, setSponsorBenefit] = useState<"yes" | "no" | "not-sure" | "">("");
   const [family, setFamily] = useState<FamilyKey | "">("");
@@ -899,6 +967,7 @@ export function AdequateMaintenanceCalculatorWidget({
                 source={source}
                 leadService={leadService}
                 onLead={onLead}
+                metaCapiDataset={metaCapiDataset}
               />
             </div>
           )}
