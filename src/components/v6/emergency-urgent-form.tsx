@@ -35,6 +35,7 @@ import { pushFormSubmit } from "@/lib/tracking";
 import { HoneypotInput } from "@/components/v6/honeypot-input";
 import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import {
   captureEmergencyImmigrationLead,
   type EmergencyLeadSource,
@@ -83,6 +84,7 @@ export function EmergencyUrgentForm({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const loadedAt = useRef(Date.now());
 
   if (submitted) {
@@ -141,6 +143,8 @@ export function EmergencyUrgentForm({
                 case: caseDetail,
               },
               { _hp: honeypot, _t: loadedAt.current },
+              undefined,
+              { marketingOptIn },
             );
             if (!ok) {
               setError("Could not send — please call us direct on 0203 355 9823.");
@@ -224,6 +228,7 @@ export function EmergencyUrgentForm({
           </div>
         ) : null}
 
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button
           type="submit"
           disabled={submitting}

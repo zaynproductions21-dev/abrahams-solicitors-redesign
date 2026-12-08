@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isSpamSubmission } from "@/lib/spam";
 import { sendEnquiryEmails, sendSyncFailureAlert } from "@/lib/email";
 import { appendEnquiry, ENQUIRIES_HOUSING, ENQUIRIES_IMMIGRATION } from "@/lib/publishos-db";
+import { MARKETING_OPT_IN_TEXT } from "@/lib/marketing-consent";
 
 const SALESHUB_ENDPOINT = "https://app.saleshubcloud.com/api/webhook/form-submission";
 
@@ -158,6 +159,19 @@ export async function POST(req: NextRequest) {
     ? landlordTypeRaw
     : "";
 
+  // Marketing opt-in (2026-12-08). Only recorded when the form showed the box:
+  // true = ticked, false = left unticked. Written as fields AND as a line in
+  // the enquiry message, so the consent record survives even if the SalesHub
+  // webhook ignores fields it does not know.
+  const marketingOptIn = typeof body.marketing_opt_in === "boolean" ? body.marketing_opt_in : undefined;
+  const consentAt = new Date().toISOString();
+  const consentLine =
+    marketingOptIn === undefined
+      ? ""
+      : marketingOptIn
+        ? `\n\nMarketing consent: YES. Ticked "${MARKETING_OPT_IN_TEXT}" on ${body.pageUrl ?? "the website"} at ${consentAt}.`
+        : `\n\nMarketing consent: NO. The box was shown and left unticked. Do not send marketing.`;
+
   const saleshubPayload = {
     firstName: body.firstName ?? body.name?.split(" ")[0] ?? "",
     lastName: body.lastName ?? body.name?.split(" ").slice(1).join(" ") ?? "",
@@ -166,7 +180,7 @@ export async function POST(req: NextRequest) {
     source: body.source ?? "website_form",
     subject: body.subject ?? body.service ?? "Website enquiry",
     serviceLine: body.serviceLine ?? body.service ?? "",
-    message: body.message ?? body.case ?? "",
+    message: ((body.message ?? body.case ?? "") + consentLine).trim(),
     pageUrl: body.pageUrl ?? "",
     // Click IDs sent under both the short legacy name AND the SalesHub Cloud
     // canonical column name (`source_click_id`, `source_traffic_source`) so
@@ -196,6 +210,13 @@ export async function POST(req: NextRequest) {
     // `source_landlord_type` alias so SalesHub routing / reporting can
     // pick up whichever column is wired.
     ...(landlordType ? { landlord_type: landlordType, source_landlord_type: landlordType } : {}),
+    ...(marketingOptIn === undefined
+      ? {}
+      : {
+          marketing_opt_in: marketingOptIn,
+          source_marketing_opt_in: marketingOptIn,
+          ...(marketingOptIn ? { marketing_consent_text: MARKETING_OPT_IN_TEXT, marketing_consent_at: consentAt } : {}),
+        }),
   };
 
   const results = { saleshub: false, backup: false };

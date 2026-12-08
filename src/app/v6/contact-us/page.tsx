@@ -14,6 +14,7 @@ import { DynamicCallLink, DynamicPhoneText } from "@/components/v6/dynamic-phone
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { OfficeMap } from "@/components/v6/office-map";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 
 const TURNSTILE_SITE_KEY = "0x4AAAAAADKI5BaseSCYFE9P";
 
@@ -25,6 +26,7 @@ export default function V1ContactPage() {
   const [message, setMessage] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
   const [error, setError] = useState("");
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const turnstileRef = useRef<HTMLDivElement>(null);
   const spam = useSpamGuard();
 
@@ -66,7 +68,7 @@ export default function V1ContactPage() {
             {/* Form */}
             <div className="lg:col-span-3">
               <form
-                onSubmit={async (e) => { e.preventDefault(); setError(""); if (!turnstileToken) { setError("Please complete the security check."); return; } pushFormSubmit({ email, phone }); await submitEnquiry({ source: 'contact-us', name, email, phone, service, case: message }, spam.payload(), turnstileToken); window.location.href = '/thank-you/'; }}
+                onSubmit={async (e) => { e.preventDefault(); setError(""); if (!turnstileToken) { setError("Please complete the security check."); return; } pushFormSubmit({ email, phone }); await submitEnquiry({ source: 'contact-us', name, email, phone, service, case: message }, spam.payload(), turnstileToken, { marketingOptIn }); window.location.href = '/thank-you/'; }}
                 className="bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 lg:p-10 space-y-5"
               >
                 <div className="space-y-1.5 pb-2 border-b border-slate-100 -mx-6 sm:-mx-8 lg:-mx-10 px-6 sm:px-8 lg:px-10">
@@ -111,6 +113,7 @@ export default function V1ContactPage() {
                   <Textarea id="message" value={message} onChange={e => setMessage(e.target.value)} placeholder="Tell us about your case..." rows={5} required className="rounded-xl" />
                 </div>
                 <div ref={turnstileRef} />
+                <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
                 <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-xl h-12 text-base">
                   Send Message
                 </Button>

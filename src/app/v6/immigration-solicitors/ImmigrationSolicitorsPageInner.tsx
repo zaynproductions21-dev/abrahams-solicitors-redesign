@@ -33,6 +33,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { pushWizardEvent } from "@/lib/wizard-events";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import {
   JsonLd, faqPageSchema, breadcrumbSchema, speakableSchema, personSchema,
   legalServiceWithCatalogSchema,
@@ -139,6 +140,7 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [started, setStarted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   function markStarted() {
@@ -168,6 +170,8 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
         case: `Free 30-min consultation request. Matter: ${matter || "(not specified)"}.`,
       },
       spam.payload(),
+      undefined,
+      { marketingOptIn },
     );
     setSubmitting(false);
     setSubmitted(true);
@@ -255,6 +259,7 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
             the form heading above so dropping it from the button costs
             no information. Also drops tracking-wide on phones via the
             sm: breakpoint — keeps the desktop look, fits the phone. */}
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button type="submit" disabled={!firstName || !email || !phone || submitting}
           className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase sm:tracking-wide disabled:opacity-40">
           {submitting ? "Sending..." : "Book Free Consultation"}
