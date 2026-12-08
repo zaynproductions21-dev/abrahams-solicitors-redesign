@@ -303,33 +303,46 @@ export async function POST(req: NextRequest) {
     pageUrl: saleshubPayload.pageUrl,
   }).catch(() => ({ internal: false, prospect: false }));
 
-  // Auto-SMS reply for the housing-disrepair exit-intent popup. The
-  // popup collects only a phone number and promises "a solicitor will
-  // text you shortly" — until this landed the only path to that text
-  // was a human watching the SalesHub inbox. We fire the SMS through
-  // publishos' existing /api/pipeline/sms endpoint (which proxies to
-  // Twilio Messages API with the right auth and logs the message
-  // body) and override the sending number per-request to
-  // +447476548311 — the Abrahams-connected SMS-capable Twilio
-  // number. Kept to one GSM-7 segment (<=160 chars, no em dashes or
+  // Instant speed-to-lead SMS, per paid-landing-page source. Some LPs
+  // promise an immediate reply but until this landed the only path to that
+  // text was a human watching the SalesHub inbox — exactly the
+  // "inconsistent follow-up" failure the Meta tests were built to fix. We
+  // fire the SMS through publishos' existing /api/pipeline/sms endpoint
+  // (which proxies to the Twilio Messages API with the right auth and logs
+  // the body) and override the sending number per-request to +447476548311
+  // — the Abrahams-connected SMS-capable Twilio number.
+  //
+  // Each message is kept to ONE GSM-7 segment (<=160 chars, no em dashes or
   // other UCS-2 characters) so it doesn't fragment, and carries the
-  // mandatory STOP opt-out keyword for Ofcom/ICO compliance.
-  // Fire-and-forget: the lead is already saved in SalesHub and the
-  // internal email went out, so a Twilio hiccup can't block the
-  // user's "Got it. We'll text shortly" acknowledgement.
+  // mandatory STOP opt-out keyword for Ofcom/ICO compliance. Fire-and-forget:
+  // the lead is already saved in SalesHub and the internal email went out,
+  // so a Twilio hiccup can't block the acknowledgement.
+  //
+  // NOTE on WhatsApp: the council asked for a warm WhatsApp touch first.
+  // Outbound WhatsApp to a COLD lead (who hasn't messaged us in the last
+  // 24h) requires a Twilio/Meta-APPROVED template (ContentSid), which does
+  // not yet exist for immigration. SMS is the reliable, universal, instantly
+  // shippable channel; WhatsApp-first is a gated follow-up once the template
+  // is approved. Add new sources to the map below as LPs ship.
+  const INSTANT_SMS_BY_SOURCE: Record<string, string> = {
+    "housing-disrepair-exit-intent":
+      "Abrahams Solicitors: thanks for your enquiry, we'll be in touch shortly. Free 60-sec case check: abrahamssolicitors.co.uk/housing-check Reply STOP",
+    // Adequate-maintenance partner-visa Meta LP. Parity promises only: a
+    // solicitor WILL call (the firm's commitment), no outcome promised.
+    "adequate-maintenance-claim-meta":
+      "Abrahams Solicitors: thanks for your partner visa enquiry. A solicitor will call you shortly. Sooner? Call 020 3355 9823. Reply STOP to opt out",
+  };
   const SMS_FROM_NUMBER = "+447476548311";
   const ABRAHAMS_CLIENT_ID = "cl_mnxclw6q";
+  const instantSmsBody = INSTANT_SMS_BY_SOURCE[sourceStr];
   let smsPromise: Promise<boolean> = Promise.resolve(false);
-  if (sourceStr === "housing-disrepair-exit-intent" && saleshubPayload.phone) {
-    // Normalise phone to E.164. Twilio's REST API accepts both
-    // national ("07…") and international ("+44…") formats at the
-    // request level — it returns a SID either way — but UK carriers
-    // routinely drop messages addressed to a non-E.164 recipient.
-    // That matches the symptom seen on 2026-10-31 where the
-    // internal lead email arrived but the SMS never did, even
-    // though publishos' /api/pipeline/sms returned {ok: true, sid}.
-    // The popup form's placeholder is "07xxx xxxxxx" so most
-    // visitors supply the national format.
+  if (instantSmsBody && saleshubPayload.phone) {
+    // Normalise phone to E.164. Twilio's REST API accepts both national
+    // ("07…") and international ("+44…") formats at the request level — it
+    // returns a SID either way — but UK carriers routinely drop messages
+    // addressed to a non-E.164 recipient. That matches the symptom seen on
+    // 2026-10-31 where the internal lead email arrived but the SMS never
+    // did, even though publishos' /api/pipeline/sms returned {ok: true, sid}.
     const toE164UK = (raw: string): string => {
       const trimmed = raw.trim();
       if (/^\+\d{10,15}$/.test(trimmed.replace(/\s/g, ""))) {
@@ -351,7 +364,7 @@ export async function POST(req: NextRequest) {
           clientId: ABRAHAMS_CLIENT_ID,
           phone: toE164UK(saleshubPayload.phone),
           twilioPhoneNumber: SMS_FROM_NUMBER,
-          body: "Abrahams Solicitors: thanks for your enquiry, we'll be in touch shortly. Free 60-sec case check: abrahamssolicitors.co.uk/housing-check Reply STOP",
+          body: instantSmsBody,
         },
       }),
     })
