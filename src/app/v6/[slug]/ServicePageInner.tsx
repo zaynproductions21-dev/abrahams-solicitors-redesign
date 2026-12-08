@@ -21,6 +21,7 @@ import { VisitVisaRefusalWidget } from "@/components/v6/visit-visa-refusal-widge
 import { VisaWizardEntryCard } from "@/components/v6/visa-wizard-entry-card";
 import { JsonLd, faqPageSchema, breadcrumbSchema, serviceSchema, personSchema } from "@/components/v6/jsonld";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import {
   CheckCircle2, ArrowRight, Phone, ChevronRight, ChevronDown,
   MessageCircle, Mail, Star, Shield, PoundSterling, Headset,
@@ -85,6 +86,7 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [caseDescription, setCaseDescription] = useState("");
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   const inputClass = "w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/20";
@@ -93,7 +95,7 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
     <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 lg:p-7">
       <h3 className="text-lg font-bold text-slate-900 mb-1">Free {serviceName} Consultation</h3>
       <p className="text-sm text-slate-400 mb-5">Speak to a solicitor today — no obligation.</p>
-      <form onSubmit={async (e) => { e.preventDefault(); pushFormSubmit({ email, phone }); await submitEnquiry({ source: `service-page:${serviceName}`, name, email, phone, service: serviceName, case: caseDescription }, spam.payload()); window.location.href = `/thank-you/`; }} className="space-y-3">
+      <form onSubmit={async (e) => { e.preventDefault(); pushFormSubmit({ email, phone }); await submitEnquiry({ source: `service-page:${serviceName}`, name, email, phone, service: serviceName, case: caseDescription }, spam.payload(), undefined, { marketingOptIn }); window.location.href = `/thank-you/`; }} className="space-y-3">
         <HoneypotInput value={spam.honeypot} onChange={spam.setHoneypot} />
         <GclidField />
         <MsclkidField />
@@ -105,6 +107,7 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
           <span>Enquiring about: <span className="font-semibold text-slate-900">{serviceName}</span></span>
         </div>
         <textarea value={caseDescription} onChange={e => setCaseDescription(e.target.value)} placeholder="Briefly describe your case" rows={3} className={`${inputClass} resize-none`} />
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide">
           Get Free Advice
         </Button>

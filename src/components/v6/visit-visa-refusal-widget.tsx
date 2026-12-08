@@ -35,6 +35,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { pushWizardEvent } from "@/lib/wizard-events";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { team } from "@/lib/team";
 import {
   ArrowRight, ArrowLeft, ShieldCheck, CheckCircle2, AlertCircle, Phone,
@@ -248,6 +249,7 @@ export function VisitVisaRefusalWidget({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   const setAnswer = (id: string, value: string) =>
@@ -302,7 +304,7 @@ export function VisitVisaRefusalWidget({
       name, email, phone,
       service: "[Wizard] UK Visit Visa Refusal",
       case: caseDetail,
-    }, spam.payload());
+    }, spam.payload(), undefined, { marketingOptIn });
     setSubmitting(false);
     setSubmitted(true);
     setStep(QUESTIONS.length + 2);
@@ -476,6 +478,7 @@ export function VisitVisaRefusalWidget({
             <input value={email} onChange={e => setEmail(e.target.value)} type="email" placeholder="Email" required className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
             <input value={phone} onChange={e => setPhone(e.target.value)} type="tel" placeholder="Phone (optional — only if you want a call)" className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red" />
 
+            <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
             <div className="flex gap-2 pt-2">
               <Button
                 type="button"

@@ -127,6 +127,12 @@ export async function submitEnquiry(
   meta?: {
     wizardType?: "ilr" | "citizenship" | "spouse" | "skilled-worker";
     landlordType?: "social" | "unknown";
+    /**
+     * Marketing opt-in tick-box (components/v6/marketing-opt-in.tsx).
+     * true = ticked, false = shown but left unticked, undefined = the form
+     * does not show the box, so nothing is recorded either way.
+     */
+    marketingOptIn?: boolean;
   },
 ): Promise<boolean> {
   try {
@@ -189,6 +195,7 @@ export async function submitEnquiry(
         ...(utm_term ? { utm_term } : {}),
         ...(meta?.wizardType ? { wizard_type: meta.wizardType } : {}),
         ...(meta?.landlordType ? { landlord_type: meta.landlordType } : {}),
+        ...(typeof meta?.marketingOptIn === "boolean" ? { marketing_opt_in: meta.marketingOptIn } : {}),
         ...(spam ?? {}),
         ...(turnstileToken ? { "cf-turnstile-response": turnstileToken } : {}),
       }),

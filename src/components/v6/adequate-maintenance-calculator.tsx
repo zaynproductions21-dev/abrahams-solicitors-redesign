@@ -38,6 +38,7 @@ import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field
 import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { team } from "@/lib/team";
 import { DynamicPhoneText } from "@/components/v6/dynamic-phone";
 import {
@@ -328,6 +329,7 @@ function ConsultationForm({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   async function onSubmit(e: React.FormEvent) {
@@ -349,6 +351,8 @@ function ConsultationForm({
         case: `Visitor used the adequate-maintenance calculator and wants a 15-min scoping call to confirm. Calculator self-assessment outcome: ${verdict ?? "(not captured)"}.`,
       },
       spam.payload(),
+      undefined,
+      { marketingOptIn },
     );
     // Fire the Meta Lead event (no-op until consent + pixel are live). Called
     // after a genuine qualified submit, never on page view — the qualified
@@ -437,6 +441,7 @@ function ConsultationForm({
           required
           className="w-full px-3 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red"
         />
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button
           type="submit"
           disabled={!firstName || !email || !phone || submitting}

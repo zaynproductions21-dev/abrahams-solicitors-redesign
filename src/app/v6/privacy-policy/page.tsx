@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy notice" lastUpdated="24 August 2026">
+    <LegalPage eyebrow="Legal" title="Privacy notice" lastUpdated="8 December 2026">
       <p>
         This notice explains how Abrahams Solicitors collects and uses your personal data, and what rights you have. It applies to clients, prospective clients, and visitors to our website.
       </p>
@@ -65,11 +65,12 @@ export default function PrivacyPolicyPage() {
           <tr><td className="pr-4">Keeping records, file reviews, supervision, audit</td><td>Legitimate interests &mdash; running a regulated practice properly</td></tr>
           <tr><td className="pr-4">Responding to complaints, and to our regulators</td><td>Legal obligation; legitimate interests</td></tr>
           <tr><td className="pr-4">Recording calls answered by our outsourced provider</td><td>Legitimate interests &mdash; quality, training, complaints, staff protection</td></tr>
-          <tr><td className="pr-4">Marketing, where you have asked to hear from us</td><td>Consent</td></tr>
+          <tr><td className="pr-4">Marketing emails, where you have asked to hear from us by ticking the box on one of our enquiry forms</td><td>Consent</td></tr>
+          <tr><td className="pr-4">Occasional emails to clients about changes in immigration law and our similar services, where our Terms of Business gave you the chance to opt out when you instructed us</td><td>Legitimate interests</td></tr>
         </tbody>
       </table>
       <p>
-        Where we rely on consent, you can withdraw it at any time. Where we rely on legitimate interests, you can object &mdash; see &ldquo;Your rights&rdquo;.
+        Where we rely on consent, you can withdraw it at any time. Every marketing email has an unsubscribe link, and you can also tell us by email or phone; unsubscribing never affects the work we are doing for you. Where we rely on legitimate interests, you can object &mdash; see &ldquo;Your rights&rdquo;.
       </p>
 
       <h2>Who we share it with</h2>

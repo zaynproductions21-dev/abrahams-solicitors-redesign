@@ -11,6 +11,7 @@ import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field
 import { DynamicCallLink, DynamicPhoneText } from "@/components/v6/dynamic-phone";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 
 const perks = [
   "30 minutes with a qualified solicitor — not sales staff",
@@ -26,6 +27,7 @@ export default function FreeConsultationPage() {
   const [service, setService] = useState("");
   const [caseText, setCaseText] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   return (
@@ -87,7 +89,7 @@ export default function FreeConsultationPage() {
                     name, email, phone,
                     service,
                     case: preferredTime ? `Preferred time: ${preferredTime}\n\n${caseText}` : caseText,
-                  }, spam.payload());
+                  }, spam.payload(), undefined, { marketingOptIn });
                   window.location.href = "/thank-you/";
                 }}
                 className="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-6 lg:p-8 space-y-4"
@@ -118,6 +120,7 @@ export default function FreeConsultationPage() {
                 <input value={preferredTime} onChange={e => setPreferredTime(e.target.value)} placeholder="Best time to call (e.g. weekday mornings)" className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/20" />
                 <textarea value={caseText} onChange={e => setCaseText(e.target.value)} placeholder="Briefly describe your case" rows={4} className="w-full px-4 py-3 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/20" />
 
+                <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
                 <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide">
                   Book My Free Call
                 </Button>

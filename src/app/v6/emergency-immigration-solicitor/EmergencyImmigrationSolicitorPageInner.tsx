@@ -41,6 +41,7 @@ import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field
 import { useSpamGuard } from "@/lib/spam-client";
 import { pushFormSubmit } from "@/lib/tracking";
 import { submitEnquiry } from "@/lib/publishos";
+import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import { pushWizardEvent } from "@/lib/wizard-events";
 import {
   JsonLd, faqPageSchema, breadcrumbSchema, speakableSchema, personSchema,
@@ -93,6 +94,7 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [started, setStarted] = useState(false);
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   // Fire emergency_form_started once on first interaction so we can measure
@@ -123,6 +125,8 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
         case: `URGENT CALLBACK REQUEST. Situation: ${situation || "(not specified)"}. Visitor used the emergency-help landing page.`,
       },
       spam.payload(),
+      undefined,
+      { marketingOptIn },
     );
     setSubmitting(false);
     setSubmitted(true);
@@ -196,6 +200,7 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
           <option value="refusal-deadline">Refusal letter / appeal deadline imminent</option>
           <option value="other">Other immigration emergency</option>
         </select>
+        <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
         <Button
           type="submit"
           disabled={!name || !phone || submitting}
