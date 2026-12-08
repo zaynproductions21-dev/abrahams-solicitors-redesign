@@ -39,9 +39,9 @@ import { Phone, ShieldCheck, FileWarning, Scale, CheckCircle2, Star, ArrowRight 
 // Real, consented clients — same provenance as the live page (council +
 // housing association outcomes only, to match who this page serves).
 const TESTIMONIALS = [
-  { name: "Aisha R.", location: "Tower Hamlets", text: "Sannah took on my case after the council ignored damp and mould reports for two years. She got the repairs done and £8,400 in compensation, and kept me in the loop the whole way." },
-  { name: "Michael O.", location: "Bradford", text: "I'd reported a leaking roof six times to the housing association and nothing happened. Abrahams sent a surveyor, served notice, and within four months the roof was fixed and I had £6,200 in damages." },
-  { name: "Priya K.", location: "Newham", text: "My daughter's asthma was getting worse from the black mould. Sannah handled everything — surveyor, GP records, the lot — and we settled for £11,300 plus all the repairs." },
+  { name: "Aisha R.", location: "Tower Hamlets", text: "Sannah took on my case after the council ignored damp and mould reports for two years. She got the repairs done and £8,400 in compensation. She kept me in the loop the whole way." },
+  { name: "Michael O.", location: "Bradford", text: "I'd reported a leaking roof six times to the housing association and nothing happened. Abrahams sent a surveyor, served notice and within four months the roof was fixed and I had £6,200 in damages." },
+  { name: "Priya K.", location: "Newham", text: "My daughter's asthma was getting worse from the black mould. Sannah handled everything — surveyor, GP records, Pre-Action Protocol — and we settled for £11,300 plus all repairs." },
 ];
 
 const STEPS = [
