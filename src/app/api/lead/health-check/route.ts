@@ -23,8 +23,8 @@
 
 import { NextRequest, NextResponse } from "next/server";
 
-const PUBLISHOS_DB_IMMIGRATION = "https://publishos-eosin.vercel.app/api/db/abrahams_enquiries";
-const PUBLISHOS_DB_HOUSING = "https://publishos-eosin.vercel.app/api/db/abrahams_housing_enquiries";
+import { ENQUIRIES_HOUSING, ENQUIRIES_IMMIGRATION, readCollection } from "@/lib/publishos-db";
+
 const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 
 type EnquiryRow = {
@@ -41,17 +41,6 @@ type EnquiryRow = {
   saleshub_status?: number | null;
   saleshub_error?: string;
 };
-
-async function fetchCollection(url: string): Promise<EnquiryRow[]> {
-  try {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return [];
-    const data = await res.json();
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
-}
 
 function esc(s: string | undefined): string {
   return (s ?? "")
@@ -81,13 +70,24 @@ export async function GET(req: NextRequest) {
   const cutoff = Date.now() - 24 * 60 * 60 * 1000; // 24 hours ago
 
   const [imm, hou] = await Promise.all([
-    fetchCollection(PUBLISHOS_DB_IMMIGRATION),
-    fetchCollection(PUBLISHOS_DB_HOUSING),
+    readCollection<EnquiryRow>(ENQUIRIES_IMMIGRATION),
+    readCollection<EnquiryRow>(ENQUIRIES_HOUSING),
   ]);
 
+  // A collection we could not READ is the one thing this report must never
+  // present as good news. It used to swallow any failure into an empty array,
+  // so an unreachable collection produced "0 synced · 0 failed" under a green
+  // header — indistinguishable from a quiet day, and the same shape of mistake
+  // that let the 29 November CRM outage run for ten days because a 401 was
+  // logged as something harmless. Name it instead, and make the subject line
+  // say so.
+  const unreadable: string[] = [];
+  if (!imm.ok) unreadable.push(`${ENQUIRIES_IMMIGRATION} (${imm.status ?? "network"}: ${imm.detail})`);
+  if (!hou.ok) unreadable.push(`${ENQUIRIES_HOUSING} (${hou.status ?? "network"}: ${hou.detail})`);
+
   const all: (EnquiryRow & { _bucket: "immigration" | "housing" })[] = [
-    ...imm.map((r) => ({ ...r, _bucket: "immigration" as const })),
-    ...hou.map((r) => ({ ...r, _bucket: "housing" as const })),
+    ...(imm.ok ? imm.rows : []).map((r) => ({ ...r, _bucket: "immigration" as const })),
+    ...(hou.ok ? hou.rows : []).map((r) => ({ ...r, _bucket: "housing" as const })),
   ];
 
   const recent = all.filter((r) => {
@@ -102,7 +102,7 @@ export async function GET(req: NextRequest) {
   // If everything is healthy, return a quiet 200 — only email on failures
   // or in the morning slot (~09:00 UTC). For now, always email so the
   // duty solicitor sees the rhythm.
-  const status = failed.length > 0 ? "ATTENTION" : "OK";
+  const status = unreadable.length > 0 || failed.length > 0 ? "ATTENTION" : "OK";
 
   const rowHtml = (r: EnquiryRow) =>
     `<tr>
@@ -130,6 +130,15 @@ export async function GET(req: NextRequest) {
        </table>`
     : "";
 
+  // Shown above the counts, because the counts are meaningless without it.
+  const unreadableBanner = unreadable.length
+    ? `<div style="margin:0 0 18px;padding:14px 16px;border:1px solid #b91c1c;border-radius:10px;background:#fef2f2;">
+         <p style="margin:0 0 6px;font-size:14px;font-weight:800;color:#7f1d1d;">The figures below are incomplete — ${unreadable.length === 1 ? "a collection" : `${unreadable.length} collections`} could not be read.</p>
+         <p style="margin:0;font-size:13px;color:#7f1d1d;">${unreadable.map(esc).join("<br>")}</p>
+         <p style="margin:8px 0 0;font-size:12px;color:#7f1d1d;">Until this is fixed, treat a count of zero as "unknown", not as "no enquiries".</p>
+       </div>`
+    : "";
+
   const html = `<!doctype html><html><body style="margin:0;padding:0;background:#f8f9fc;font-family:-apple-system,Segoe UI,Roboto,Helvetica,sans-serif;">
 <div style="max-width:780px;margin:20px auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid ${failed.length ? "#b91c1c" : "#e8ecf0"};">
   <div style="background:${failed.length ? "#b91c1c" : "#0f172a"};padding:18px 28px;">
@@ -137,6 +146,7 @@ export async function GET(req: NextRequest) {
     <h1 style="margin:6px 0 0;color:#fff;font-size:22px;font-weight:800;">${synced.length} synced · ${failed.length} failed · ${unknown.length} legacy</h1>
   </div>
   <div style="padding:24px 28px;color:#0f172a;line-height:1.6;font-size:14px;">
+    ${unreadableBanner}
     <p style="margin:0 0 16px;">Last 24 hours of website enquiries across the immigration and housing-disrepair pipelines:</p>
     <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
       <tr>
@@ -168,7 +178,14 @@ export async function GET(req: NextRequest) {
     failed: failed.length,
     legacy_unflagged: unknown.length,
     failed_ids: failed.map((r) => r.id),
+    unreadable_collections: unreadable,
   }));
+  if (unreadable.length) {
+    console.error(
+      "[lead/health-check] counts are incomplete, %d collection(s) unreadable: %s",
+      unreadable.length, unreadable.join(" | "),
+    );
+  }
 
   // Send via Brevo
   const brevoKey = process.env.BREVO_API_KEY;
@@ -187,7 +204,7 @@ export async function GET(req: NextRequest) {
           },
           to: [{ email: notify, name: "Abrahams Solicitors Ops" }],
           bcc: leadCopy ? [{ email: leadCopy, name: "Lead Copy" }] : undefined,
-          subject: `${status === "ATTENTION" ? "🚨 " : "✅ "}Daily lead-pipeline report — ${synced.length} synced, ${failed.length} failed (${new Date().toISOString().slice(0, 10)})`,
+          subject: `${status === "ATTENTION" ? "🚨 " : "✅ "}Daily lead-pipeline report — ${unreadable.length ? "FIGURES INCOMPLETE, " : ""}${synced.length} synced, ${failed.length} failed (${new Date().toISOString().slice(0, 10)})`,
           htmlContent: html,
         }),
       });
