@@ -123,6 +123,17 @@ export function captureGclidFromUrl(): void {
         typeof window !== "undefined" ? window.location.hostname : undefined,
       );
     if (ai) capturedSource = ai;
+
+    // Organic search is checked last: a paid click ID and an answer engine are
+    // both stronger, more specific signals. Stamped only once, so first touch
+    // wins for the cookie's lifetime, exactly like the AI branch above.
+    if (!capturedSource) {
+      const organic = classifyOrganicReferrer(
+        typeof document !== "undefined" ? document.referrer : "",
+        typeof window !== "undefined" ? window.location.hostname : undefined,
+      );
+      if (organic) capturedSource = organic;
+    }
   }
 
   if (capturedSource) {
@@ -222,7 +233,28 @@ export type AiReferrer =
  * dynamic-phone.tsx falls through to the default number for it. It exists so
  * lead rows and dataLayer events can distinguish paid-social from direct.
  */
-export type TrafficSource = "google" | "bing" | "meta" | AiReferrer | "direct";
+/**
+ * Organic search engines. Before this existed the referrer was inspected only
+ * for answer engines, so a visit arriving from a google.com or bing.com
+ * results page fell through to "direct" — indistinguishable from someone
+ * typing the URL in. Every one of the 448 lead rows ever stamped "google"
+ * carried a gclid, i.e. was paid; organic search had no representation at all.
+ * With paid search switched off and the firm relying on organic + GEO, that
+ * blind spot hides the only channel left, so organic is now named.
+ *
+ * These are deliberately separate values from "google"/"bing" (which mean a
+ * PAID click) so historical paid data keeps its meaning and CPA reporting is
+ * not silently diluted by free traffic.
+ */
+export type OrganicReferrer =
+  | "google-organic"
+  | "bing-organic"
+  | "duckduckgo"
+  | "yahoo"
+  | "ecosia"
+  | "search-other";
+
+export type TrafficSource = "google" | "bing" | "meta" | AiReferrer | OrganicReferrer | "direct";
 
 /**
  * Host → source. Matched against the referrer's hostname with an exact or
@@ -286,9 +318,69 @@ function classifyAiUtmSource(utmSource: string | null): AiReferrer | null {
   return null;
 }
 
+/**
+ * Host → organic source. Suffix-matched like AI_REFERRER_HOSTS, so
+ * "uk.search.yahoo.com" resolves and a lookalike ending in something else
+ * does not. Google is handled separately because it has ~190 ccTLDs.
+ */
+const ORGANIC_SEARCH_HOSTS: ReadonlyArray<readonly [string, OrganicReferrer]> = [
+  ["bing.com", "bing-organic"],
+  ["duckduckgo.com", "duckduckgo"],
+  ["search.yahoo.com", "yahoo"],
+  ["ecosia.org", "ecosia"],
+  ["search.brave.com", "search-other"],
+  ["startpage.com", "search-other"],
+  ["qwant.com", "search-other"],
+  ["baidu.com", "search-other"],
+  ["yandex.com", "search-other"],
+];
+
+/** google.com, google.co.uk, google.de, … but never a *.google.com subdomain
+ *  that is really a product (gemini./bard. are answer engines, not search). */
+const GOOGLE_SEARCH_HOST = /^google\.[a-z]{2,}(\.[a-z]{2,})?$/;
+const NON_SEARCH_GOOGLE_SUBDOMAINS = new Set(["gemini", "bard"]);
+
+/**
+ * Resolve an organic search engine from a referrer URL. Returns null when the
+ * referrer is absent, same-origin, an answer engine, or not a search engine —
+ * never a guess. Call AFTER classifyAiReferrer: bing.com/chat is Copilot, and
+ * gemini.google.com is Gemini, so both are excluded here rather than relying
+ * on call order alone.
+ */
+export function classifyOrganicReferrer(
+  referrer: string,
+  currentHost?: string,
+): OrganicReferrer | null {
+  if (!referrer) return null;
+  let url: URL;
+  try {
+    url = new URL(referrer);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  if (currentHost && host === currentHost.toLowerCase().replace(/^www\./, "")) return null;
+
+  // Copilot answers at bing.com/chat and is an answer engine, not search.
+  if (host === "bing.com" && url.pathname.toLowerCase().startsWith("/chat")) return null;
+
+  if (GOOGLE_SEARCH_HOST.test(host)) return "google-organic";
+  if (host.endsWith(".google.com") || host.endsWith(".google.co.uk")) {
+    const sub = host.split(".")[0];
+    return NON_SEARCH_GOOGLE_SUBDOMAINS.has(sub) ? null : "google-organic";
+  }
+
+  for (const [needle, source] of ORGANIC_SEARCH_HOSTS) {
+    if (host === needle || host.endsWith("." + needle)) return source;
+  }
+  return null;
+}
+
 /** Reads the traffic-source cookie; falls back to inspecting click-id cookies. */
 const VALID_SOURCES: ReadonlySet<string> = new Set<TrafficSource>([
-  "google", "bing", "meta", "chatgpt", "perplexity", "gemini", "copilot", "claude", "ai-other", "direct",
+  "google", "bing", "meta", "chatgpt", "perplexity", "gemini", "copilot", "claude", "ai-other",
+  "google-organic", "bing-organic", "duckduckgo", "yahoo", "ecosia", "search-other",
+  "direct",
 ]);
 
 export function getTrafficSource(): TrafficSource {
