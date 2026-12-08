@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEnquiryEmails } from "@/lib/email";
+import { appendEnquiry, ENQUIRIES_IMMIGRATION } from "@/lib/publishos-db";
 
 // Inbound email -> Abrahams -> SalesHub + Brevo auto-responder.
 //
@@ -18,7 +19,6 @@ import { sendEnquiryEmails } from "@/lib/email";
 //   SALESHUB_EMAIL_INGEST_URL    full URL from SalesHub's "Email Forwarding"
 //                                card. If unset we skip the forward.
 
-const PUBLISHOS_DB = "https://publishos-eosin.vercel.app/api/db/abrahams_enquiries";
 
 type ParsedEmail = {
   from_name: string;
@@ -55,19 +55,19 @@ function extract(body: Record<string, unknown>): ParsedEmail {
 }
 
 async function mirrorToPublishOS(payload: Record<string, unknown>) {
-  try {
-    const res = await fetch(PUBLISHOS_DB, { cache: "no-store" });
-    const existing = res.ok ? await res.json() : [];
-    const updated = [
-      ...(Array.isArray(existing) ? existing : []),
-      { id: crypto.randomUUID(), submitted_at: new Date().toISOString(), ...payload },
-    ];
-    await fetch(PUBLISHOS_DB, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updated),
-    });
-  } catch {}
+  // One POST of one record — see src/lib/publishos-db.ts for why this no longer
+  // reads the collection first.
+  const result = await appendEnquiry(ENQUIRIES_IMMIGRATION, {
+    id: crypto.randomUUID(),
+    submitted_at: new Date().toISOString(),
+    ...payload,
+  });
+  if (!result.ok) {
+    console.error(
+      "[email-in] mirror write failed (status %s): %s",
+      result.status ?? "network", result.detail,
+    );
+  }
 }
 
 async function forwardToSalesHub(original: unknown) {
