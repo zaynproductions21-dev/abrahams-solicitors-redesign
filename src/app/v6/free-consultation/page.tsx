@@ -28,6 +28,7 @@ export default function FreeConsultationPage() {
   const [caseText, setCaseText] = useState("");
   const [preferredTime, setPreferredTime] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const spam = useSpamGuard();
 
   return (
@@ -83,13 +84,15 @@ export default function FreeConsultationPage() {
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  setSubmitError(false);
                   pushFormSubmit({ email, phone });
-                  await submitEnquiry({
+                  const ok = await submitEnquiry({
                     source: "free-consultation",
                     name, email, phone,
                     service,
                     case: preferredTime ? `Preferred time: ${preferredTime}\n\n${caseText}` : caseText,
                   }, spam.payload(), undefined, { marketingOptIn });
+                  if (!ok) { setSubmitError(true); return; }
                   window.location.href = "/thank-you/";
                 }}
                 className="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-6 lg:p-8 space-y-4"
@@ -124,6 +127,11 @@ export default function FreeConsultationPage() {
                 <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide">
                   Book My Free Call
                 </Button>
+                {submitError && (
+                  <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    Sorry &mdash; something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+                  </p>
+                )}
                 <p className="text-xs text-slate-400 text-center">Your information is confidential and used only to book your call.</p>
               </form>
             </div>

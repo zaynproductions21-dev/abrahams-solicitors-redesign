@@ -18,6 +18,7 @@ export default function ReferAFriendPage() {
   const [friendPhone, setFriendPhone] = useState("");
   const [caseType, setCaseType] = useState("");
   const [notes, setNotes] = useState("");
+  const [submitError, setSubmitError] = useState(false);
   const spam = useSpamGuard();
 
   return (
@@ -61,8 +62,9 @@ export default function ReferAFriendPage() {
               <form
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  setSubmitError(false);
                   pushFormSubmit({ email: friendEmail, phone: friendPhone });
-                  await submitEnquiry({
+                  const ok = await submitEnquiry({
                     source: `referral-from:${yourName}(${yourEmail})`,
                     name: friendName,
                     email: friendEmail,
@@ -70,6 +72,7 @@ export default function ReferAFriendPage() {
                     service: caseType,
                     case: notes,
                   }, spam.payload());
+                  if (!ok) { setSubmitError(true); return; }
                   window.location.href = "/thank-you/";
                 }}
                 className="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-6 lg:p-8 space-y-5"
@@ -111,6 +114,11 @@ export default function ReferAFriendPage() {
                 <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide">
                   Send Referral <ArrowRight className="h-4 w-4 ml-2" />
                 </Button>
+                {submitError && (
+                  <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                    Sorry &mdash; something went wrong and the referral wasn&rsquo;t saved. Please try again, or call us on <a href="tel:02033559823" className="font-semibold underline">0203 355 9823</a> and we&rsquo;ll help straight away.
+                  </p>
+                )}
               </form>
             </div>
           </div>

@@ -93,6 +93,7 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
   const [situation, setSituation] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [started, setStarted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
@@ -109,13 +110,14 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name || !phone) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email: "", phone });
     pushWizardEvent("emergency_form_submitted", {
       source: "emergency-immigration-solicitor-lp",
       situation: situation || "not-specified",
     });
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source: "emergency-immigration-solicitor-lp",
         name,
@@ -128,6 +130,11 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
       undefined,
       { marketingOptIn },
     );
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -208,6 +215,11 @@ function HeroForm({ id = "emergency-form" }: { id?: string }) {
         >
           {submitting ? "Sending..." : "Request Urgent Callback"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry &mdash; something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+          </p>
+        )}
         <p className="text-xs text-slate-400 leading-snug">
           Or call <DynamicPhoneText /> &mdash; we answer 24/7. If we&rsquo;re on another emergency,
           a duty solicitor aims to call you back within 30 minutes.

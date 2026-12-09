@@ -84,6 +84,7 @@ export function WizardWidget({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
@@ -127,6 +128,7 @@ export function WizardWidget({
   async function handleEmailCapture(e: React.FormEvent) {
     e.preventDefault();
     if (!name || !email) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     const r = result!;
@@ -139,7 +141,7 @@ export function WizardWidget({
         return `${q.heading} → ${v ?? "(skipped)"}`;
       }),
     ].join("\n");
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source: `${wizardSource}:${r.id}`,
         name,
@@ -152,6 +154,11 @@ export function WizardWidget({
       undefined,
       { wizardType: config.wizardType, marketingOptIn },
     );
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
     setStep(totalQuestions + 2);
@@ -432,6 +439,12 @@ export function WizardWidget({
                 {submitting ? "Sending..." : emailCtaLabel}
               </Button>
             </div>
+
+            {submitError && (
+              <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                Sorry &mdash; something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+              </p>
+            )}
 
             <p className="text-xs text-slate-400 flex items-start gap-1.5 pt-1">
               <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />

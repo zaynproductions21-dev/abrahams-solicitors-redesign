@@ -88,6 +88,8 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
   const [phone, setPhone] = useState("");
   const [caseDescription, setCaseDescription] = useState("");
   const [marketingOptIn, setMarketingOptIn] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const spam = useSpamGuard();
 
   const inputClass = "w-full px-4 py-3 rounded-lg border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red/20";
@@ -96,7 +98,7 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
     <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 lg:p-7">
       <h3 className="text-lg font-bold text-slate-900 mb-1">Free {serviceName} Consultation</h3>
       <p className="text-sm text-slate-400 mb-5">Speak to a solicitor today — no obligation.</p>
-      <form onSubmit={async (e) => { e.preventDefault(); pushFormSubmit({ email, phone }); await submitEnquiry({ source: `service-page:${serviceName}`, name, email, phone, service: serviceName, case: caseDescription }, spam.payload(), undefined, { marketingOptIn }); window.location.href = `/thank-you/`; }} className="space-y-3">
+      <form onSubmit={async (e) => { e.preventDefault(); setSubmitError(false); setSubmitting(true); pushFormSubmit({ email, phone }); const ok = await submitEnquiry({ source: `service-page:${serviceName}`, name, email, phone, service: serviceName, case: caseDescription }, spam.payload(), undefined, { marketingOptIn }); if (!ok) { setSubmitting(false); setSubmitError(true); return; } window.location.href = `/thank-you/`; }} className="space-y-3">
         <HoneypotInput value={spam.honeypot} onChange={spam.setHoneypot} />
         <GclidField />
         <MsclkidField />
@@ -109,9 +111,14 @@ function ConsultationForm({ serviceName }: { serviceName: string }) {
         </div>
         <textarea value={caseDescription} onChange={e => setCaseDescription(e.target.value)} placeholder="Briefly describe your case" rows={3} className={`${inputClass} resize-none`} />
         <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
-        <Button type="submit" className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide">
-          Get Free Advice
+        <Button type="submit" disabled={submitting} className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide disabled:opacity-60">
+          {submitting ? "Sending..." : "Get Free Advice"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+          </p>
+        )}
       </form>
     </div>
   );

@@ -92,6 +92,7 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
   const [email, setEmail] = useState("");
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
@@ -126,11 +127,12 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
           onSubmit={async e => {
             e.preventDefault();
             if (busy) return;
+            setSubmitError(false);
             setBusy(true);
             // Same order as the other forms: dataLayer first so the conversion
             // fires even if the navigation below races the network call.
             pushFormSubmit({ email, phone });
-            await submitEnquiry(
+            const ok = await submitEnquiry(
               {
                 source: "quick-enquiry-mobile",
                 service: serviceForPath(pathname),
@@ -143,6 +145,7 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
               undefined,
               { marketingOptIn },
             );
+            if (!ok) { setBusy(false); setSubmitError(true); return; }
             window.location.href = `/thank-you/`;
           }}
         >
@@ -193,6 +196,11 @@ export function QuickEnquiry({ className = "" }: { className?: string }) {
           >
             {busy ? "Sending…" : "Send enquiry"}
           </button>
+          {submitError && (
+            <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+              Sorry &mdash; something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <a href="tel:02033559823" className="font-semibold underline">0203 355 9823</a> and we&rsquo;ll help straight away.
+            </p>
+          )}
 
           <p className="text-center text-[11px] text-slate-400 leading-relaxed">
             SRA-regulated firm 809071. We&rsquo;ll only use your details to reply

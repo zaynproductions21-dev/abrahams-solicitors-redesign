@@ -94,6 +94,7 @@ export function HousingQualifier() {
   const [postcode, setPostcode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<Strength | null>(null);
+  const [submitError, setSubmitError] = useState(false);
   const spam = useSpamGuard();
 
   // GTM telemetry: fire wizard_start once on first mount, then
@@ -129,6 +130,7 @@ export function HousingQualifier() {
 
   async function handleSubmit() {
     if (!step3Valid) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     const strength = calcStrength(issues, duration, reported);
@@ -140,7 +142,7 @@ export function HousingQualifier() {
       `Postcode: ${postcode}`,
       `Auto-strength: ${strength}`,
     ].join("\n");
-    await submitEnquiry({
+    const ok = await submitEnquiry({
       source: "housing-disrepair-qualifier",
       name,
       email,
@@ -149,6 +151,7 @@ export function HousingQualifier() {
       case: caseDetail,
     }, spam.payload());
     setSubmitting(false);
+    if (!ok) { setSubmitError(true); return; }
     setSubmitted(strength);
   }
 
@@ -402,6 +405,11 @@ export function HousingQualifier() {
                   )}
                 </Button>
               </div>
+              {submitError && (
+                <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2 mt-2">
+                  Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <a href="tel:02033559823" className="font-semibold underline">0203 355 9823</a> and we&rsquo;ll help straight away.
+                </p>
+              )}
               {/* pt-3 (was pt-1) — the privacy-policy disclaimer was
                   hugging the submit button uncomfortably on mobile.
                   Mobile QA Tier 3. */}
