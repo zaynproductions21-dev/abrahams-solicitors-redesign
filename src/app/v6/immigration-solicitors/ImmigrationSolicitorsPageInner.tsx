@@ -139,6 +139,7 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
   const [matter, setMatter] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [started, setStarted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
@@ -154,13 +155,14 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!firstName || !email || !phone) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     pushWizardEvent("immigration_solicitors_lp_form_submitted", {
       source: "immigration-solicitors-lp",
       matter: matter || "not-specified",
     });
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source: "immigration-solicitors-lp",
         name: `${firstName} ${lastName}`.trim(),
@@ -173,6 +175,11 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
       undefined,
       { marketingOptIn },
     );
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -260,10 +267,15 @@ function HeroForm({ id = "consultation-form" }: { id?: string }) {
             no information. Also drops tracking-wide on phones via the
             sm: breakpoint — keeps the desktop look, fits the phone. */}
         <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
-        <Button type="submit" disabled={!firstName || !email || !phone || submitting}
+        <Button type="submit" disabled={submitting}
           className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase sm:tracking-wide disabled:opacity-40">
           {submitting ? "Sending..." : "Book Free Consultation"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+          </p>
+        )}
         <p className="text-xs text-slate-400 leading-snug">
           Or call <DynamicPhoneText /> &mdash; answered live by our own team, any time.
         </p>

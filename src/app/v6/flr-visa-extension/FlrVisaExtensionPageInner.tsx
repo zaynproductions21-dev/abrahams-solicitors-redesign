@@ -133,15 +133,17 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
   const [scenario, setScenario] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!firstName || !email || !phone) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source: "flr-visa-extension-lp",
         name: `${firstName} ${lastName}`.trim(),
@@ -154,6 +156,11 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
       undefined,
       { marketingOptIn },
     );
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -247,6 +254,11 @@ function PrimaryForm({ id = "consultation-form" }: { id?: string }) {
         >
           {submitting ? "Sending..." : "Get a Free 15-Min Scoping Call"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+          </p>
+        )}
         <p className="text-xs text-slate-400 leading-snug">
           Or call <DynamicPhoneText /> — answered live by our own team, any time.
         </p>

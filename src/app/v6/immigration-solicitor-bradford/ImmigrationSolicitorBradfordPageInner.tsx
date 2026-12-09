@@ -150,6 +150,7 @@ function HeroForm() {
   const [matter, setMatter] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [started, setStarted] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
@@ -163,13 +164,14 @@ function HeroForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!firstName || !email || !phone) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     pushWizardEvent("bradford_lp_form_submitted", {
       source: "immigration-solicitor-bradford",
       matter: matter || "not-specified",
     });
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source: "immigration-solicitor-bradford",
         name: `${firstName} ${lastName}`.trim(),
@@ -182,6 +184,11 @@ function HeroForm() {
       undefined,
       { marketingOptIn },
     );
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -275,6 +282,11 @@ function HeroForm() {
         >
           {submitting ? "Sending…" : "Request Free Consultation"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+          </p>
+        )}
       </form>
       <div className="flex items-center justify-center gap-2 mt-4 pt-3 border-t border-slate-100">
         <a

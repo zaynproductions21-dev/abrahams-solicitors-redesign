@@ -287,6 +287,7 @@ function SpouseVisaFromUSInlineForm() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
   const startedRef = useRef(false);
@@ -303,6 +304,7 @@ function SpouseVisaFromUSInlineForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!valid || submitting) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     pushWizardEvent("wizard_result_shown", { source: WIZARD_SOURCE, route_id: route, route_name: route });
@@ -311,7 +313,7 @@ function SpouseVisaFromUSInlineForm() {
       usState && `US State: ${usState}`,
       notes && `Notes: ${notes}`,
     ].filter(Boolean).join("\n");
-    await submitEnquiry({
+    const ok = await submitEnquiry({
       source: WIZARD_SOURCE,
       name: `${firstName} ${lastName}`.trim(),
       email,
@@ -319,6 +321,11 @@ function SpouseVisaFromUSInlineForm() {
       service: "[LP] UK Spouse Visa from US",
       case: caseDetail,
     }, spam.payload(), undefined, { marketingOptIn });
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     setSubmitting(false);
     setSubmitted(true);
   }
@@ -418,6 +425,11 @@ function SpouseVisaFromUSInlineForm() {
       >
         {submitting ? "Sending…" : "Send my details — free 15-min scoping call"}
       </button>
+      {submitError && (
+        <p role="alert" className="mt-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+          Sorry — something went wrong and your details weren&rsquo;t saved. Please try again, or call us on <DynamicPhoneText className="font-semibold underline" /> and we&rsquo;ll help straight away.
+        </p>
+      )}
 
       <p className="mt-3 text-xs text-slate-500 leading-relaxed flex items-start gap-1.5">
         <Clock className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
