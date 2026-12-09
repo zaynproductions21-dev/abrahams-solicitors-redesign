@@ -329,19 +329,21 @@ function ConsultationForm({
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
   const [marketingOptIn, setMarketingOptIn] = useState(false);
   const spam = useSpamGuard();
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!firstName || !email || !phone) return;
+    setSubmitError(false);
     setSubmitting(true);
     pushFormSubmit({ email, phone });
     // Verdict is NOT included in `source` — that field is processed by the
     // CRM as a campaign tag and would persist legal-status-flavoured data
     // (DPA Article 9 concern flagged by the council). Verdict is captured
     // in the `case` field which sits under "Original message" in SalesHub.
-    await submitEnquiry(
+    const ok = await submitEnquiry(
       {
         source,
         name: `${firstName} ${lastName}`.trim(),
@@ -354,20 +356,35 @@ function ConsultationForm({
       undefined,
       { marketingOptIn },
     );
+    // Only confirm success when the lead actually reached the server. Previously
+    // this showed the "Thanks" screen unconditionally, so a failed submit (lost
+    // lead) looked identical to a successful one and was never surfaced — on a
+    // live paid campaign that meant silently binned leads. Now failure re-enables
+    // the form and shows an error + phone fallback.
+    if (!ok) {
+      setSubmitting(false);
+      setSubmitError(true);
+      return;
+    }
     // Fire the Meta Lead event (no-op until consent + pixel are live). Called
     // after a genuine qualified submit, never on page view — the qualified
     // Lead is the campaign's reporting/kill metric, not its bid target.
-    onLead?.();
-    if (metaCapiDataset) {
-      const eventId =
-        typeof crypto !== "undefined" && crypto.randomUUID
-          ? crypto.randomUUID()
-          : `aml-${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      fireMetaLead(metaCapiDataset, eventId, {
-        email,
-        phone,
-        firstName: firstName.trim().split(/\s+/)[0],
-      });
+    // Wrapped so a tracking error can never block the success confirmation.
+    try {
+      onLead?.();
+      if (metaCapiDataset) {
+        const eventId =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : `aml-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        fireMetaLead(metaCapiDataset, eventId, {
+          email,
+          phone,
+          firstName: firstName.trim().split(/\s+/)[0],
+        });
+      }
+    } catch {
+      /* tracking is best-effort; the lead is already saved */
     }
     setSubmitting(false);
     setSubmitted(true);
@@ -442,13 +459,25 @@ function ConsultationForm({
           className="w-full px-3 py-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:border-brand-red"
         />
         <MarketingOptIn checked={marketingOptIn} onChange={setMarketingOptIn} />
+        {/* Button stays enabled (except while sending) so a click on an
+            incomplete form triggers the browser's native "please fill this in"
+            validation and focuses the missing field. Previously it was disabled
+            until all three fields were filled, so an incomplete submit did
+            nothing visible — the likely cause of "I clicked and nothing
+            happened" reports. The `required` inputs above enforce completeness. */}
         <Button
           type="submit"
-          disabled={!firstName || !email || !phone || submitting}
+          disabled={submitting}
           className="w-full bg-brand-red hover:bg-brand-red-dark text-white rounded-lg h-12 text-sm font-bold uppercase tracking-wide disabled:opacity-40"
         >
           {submitting ? "Sending..." : "Get a Free 15-Min Scoping Call"}
         </Button>
+        {submitError && (
+          <p role="alert" className="text-sm text-red-600 leading-snug bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+            Sorry — something went wrong sending your details and they weren&rsquo;t saved. Please try
+            again, or call <DynamicPhoneText /> now and we&rsquo;ll help you straight away.
+          </p>
+        )}
         <p className="text-xs text-slate-400 leading-snug">
           Or call <DynamicPhoneText /> — Mon&ndash;Fri 9am&ndash;6pm.
         </p>

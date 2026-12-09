@@ -200,7 +200,14 @@ export async function submitEnquiry(
         ...(turnstileToken ? { "cf-turnstile-response": turnstileToken } : {}),
       }),
     });
-    return res.ok;
+    // /api/lead always responds HTTP 200 — the real outcome is the `success`
+    // flag in the body (`results.saleshub || results.backup`). Checking only
+    // res.ok reported every lead as saved even when both the CRM push AND the
+    // mirror failed, so callers showed a false "Thanks" screen. Treat a
+    // `success: false` body as a failure; tolerate a missing/invalid body.
+    if (!res.ok) return false;
+    const data = await res.json().catch(() => null);
+    return data?.success !== false;
   } catch {
     return false;
   }
