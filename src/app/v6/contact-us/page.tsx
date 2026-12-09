@@ -68,7 +68,7 @@ export default function V1ContactPage() {
             {/* Form */}
             <div className="lg:col-span-3">
               <form
-                onSubmit={async (e) => { e.preventDefault(); setError(""); if (!turnstileToken) { setError("Please complete the security check."); return; } pushFormSubmit({ email, phone }); await submitEnquiry({ source: 'contact-us', name, email, phone, service, case: message }, spam.payload(), turnstileToken, { marketingOptIn }); window.location.href = '/thank-you/'; }}
+                onSubmit={async (e) => { e.preventDefault(); setError(""); if (!turnstileToken) { setError("Please complete the security check."); return; } pushFormSubmit({ email, phone }); const ok = await submitEnquiry({ source: 'contact-us', name, email, phone, service, case: message }, spam.payload(), turnstileToken, { marketingOptIn }); if (!ok) { setError("Sorry — something went wrong sending your message and it wasn't saved. Please try again, or call us and we'll help straight away."); return; } window.location.href = '/thank-you/'; }}
                 className="bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 lg:p-10 space-y-5"
               >
                 <div className="space-y-1.5 pb-2 border-b border-slate-100 -mx-6 sm:-mx-8 lg:-mx-10 px-6 sm:px-8 lg:px-10">
