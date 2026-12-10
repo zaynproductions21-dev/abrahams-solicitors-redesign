@@ -16,6 +16,23 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  // The production deployment is also reachable at abrahams-redesign.vercel.app
+  // (and every preview at its own *.vercel.app URL). Those copies are
+  // crawlable, and on 2026-12-10 ChatGPT was found citing
+  // abrahams-redesign.vercel.app as a source about the firm. Noindex every
+  // *.vercel.app host so only www.abrahamssolicitors.co.uk is indexed. The
+  // header (not robots.txt) is deliberate: crawlers must still fetch the page
+  // to see the noindex, and the HTML's own canonical keeps pointing at www.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?<sub>.*)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+
   async redirects() {
     return [
       // ---- Legacy WordPress blog posts → new blog slugs ---------------
