@@ -97,6 +97,67 @@ const BRADFORD_AREAS = [
 ];
 const WIDER_AREAS = ["Leeds", "Halifax", "Huddersfield", "Dewsbury", "Wakefield", "West Yorkshire"];
 
+// Full service breadth, grouped — matches the national firms' service coverage and
+// feeds internal links to the real service pages. Items with an href link to a live
+// page; the rest are services we handle that don't yet have a dedicated page.
+const SERVICE_GROUPS: { title: string; items: { label: string; href?: string }[] }[] = [
+  {
+    title: "Family & partner visas",
+    items: [
+      { label: "Spouse & partner visas", href: "/uk-spouse-visa-solicitors/" },
+      { label: "Fiancé(e) visas" },
+      { label: "Unmarried partner visas" },
+      { label: "FLR(M) extensions", href: "/uk-visa-extensions-renewals/" },
+      { label: "Dependent child visas", href: "/uk-dependent-child-visa/" },
+      { label: "Adult dependent relative", href: "/uk-dependent-parent-visa/" },
+    ],
+  },
+  {
+    title: "Work & business",
+    items: [
+      { label: "Skilled Worker visas" },
+      { label: "Health & Care Worker visas" },
+      { label: "Sponsor licence applications", href: "/sponsor-licence-applications/" },
+      { label: "Visa extensions & switching", href: "/uk-visa-extensions-renewals/" },
+    ],
+  },
+  {
+    title: "Settlement & citizenship",
+    items: [
+      { label: "Indefinite Leave to Remain (ILR)", href: "/indefinite-leave-to-remain-ilr/" },
+      { label: "British citizenship", href: "/british-citizenship-solicitors/" },
+      { label: "Long residence" },
+    ],
+  },
+  {
+    title: "Refusals & appeals",
+    items: [
+      { label: "Visa refusal appeals", href: "/visa-refusal-appeal/" },
+      { label: "Administrative review" },
+      { label: "Judicial review" },
+      { label: "Emergency & detention", href: "/emergency-immigration-solicitor/" },
+    ],
+  },
+  {
+    title: "Asylum & protection",
+    items: [
+      { label: "Asylum applications", href: "/asylum-applications/" },
+      { label: "Human rights claims" },
+      { label: "Humanitarian protection" },
+    ],
+  },
+];
+
+// Jump links — the navigability the national firms' location pages have and this one didn't.
+const TOC_LINKS = [
+  { href: "#services", label: "Services" },
+  { href: "#fees", label: "Fixed fees" },
+  { href: "#office", label: "Bradford office" },
+  { href: "#appeals", label: "Where appeals are heard" },
+  { href: "#team", label: "Your solicitor" },
+  { href: "#faq", label: "FAQs" },
+];
+
 const FAQS = [
   {
     question: "Do you have an immigration solicitor office in Bradford?",
@@ -450,6 +511,54 @@ export default function ImmigrationSolicitorBradfordPageInner() {
 
       <TrustBadges />
 
+      {/* ─── Table of contents (jump links) ─── */}
+      <nav aria-label="On this page" className="border-b border-slate-100 bg-white">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-8 py-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+          <span className="font-bold text-slate-400 uppercase tracking-widest text-[11px]">On this page</span>
+          {TOC_LINKS.map(l => (
+            <a key={l.href} href={l.href} className="text-slate-600 hover:text-brand-red font-medium transition-colors">{l.label}</a>
+          ))}
+        </div>
+      </nav>
+
+      {/* ─── Services we handle in Bradford (breadth + internal links) ─── */}
+      <section id="services" className="py-14 lg:py-20 bg-white scroll-mt-20">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">What we handle</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 leading-tight tracking-tight">
+              Immigration Services We Handle in Bradford
+            </h2>
+            <p className="mt-4 text-base text-slate-500 leading-relaxed">
+              From a first spouse visa to a judicial review, our Bradford solicitors cover the full range of UK immigration and asylum work &mdash; on fixed fees, with a named solicitor on every file.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {SERVICE_GROUPS.map(group => (
+              <div key={group.title} className="bg-white rounded-xl border border-slate-200 p-6">
+                <h3 className="text-sm font-black text-slate-900 tracking-tight">{group.title}</h3>
+                <ul className="mt-3 space-y-2">
+                  {group.items.map(item => (
+                    <li key={item.label} className="text-sm leading-relaxed">
+                      {item.href ? (
+                        <Link href={item.href} className="text-slate-600 hover:text-brand-red font-medium hover:underline underline-offset-2">
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <span className="text-slate-600">{item.label}</span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="text-sm text-slate-400 mt-6 leading-relaxed max-w-3xl">
+            Not sure which route applies to you? A free 30-minute scoping call with a named solicitor is the quickest way to find out. <a href="#form" className="text-brand-red hover:underline font-semibold">Request a consultation</a> or browse <Link href="/immigration-solicitors/" className="text-brand-red hover:underline font-semibold">all our immigration services</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* ─── Why choose us ─── */}
       <section className="border-y border-slate-100 py-10 bg-slate-50/40">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
@@ -474,7 +583,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
       </section>
 
       {/* ─── Fixed fees table ─── */}
-      <section className="py-14 lg:py-20">
+      <section id="fees" className="py-14 lg:py-20 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">Transparent pricing</p>
@@ -510,7 +619,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
       </section>
 
       {/* ─── Bradford office card ─── */}
-      <section className="py-14 lg:py-16 bg-slate-50/60 border-y border-slate-100">
+      <section id="office" className="py-14 lg:py-16 bg-slate-50/60 border-y border-slate-100 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
@@ -588,7 +697,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
       </section>
 
       {/* ─── Where a Bradford appeal is heard (local-authority content) ─── */}
-      <section className="py-14 lg:py-20 bg-white">
+      <section id="appeals" className="py-14 lg:py-20 bg-white scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-5 gap-10 lg:gap-16">
             <div className="lg:col-span-3">
@@ -648,7 +757,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
       </section>
 
       {/* ─── Named solicitors (E-E-A-T) ─── */}
-      <section className="py-14 lg:py-20 bg-slate-50/60 border-y border-slate-100">
+      <section id="team" className="py-14 lg:py-20 bg-slate-50/60 border-y border-slate-100 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">Who does the work</p>
@@ -687,7 +796,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
       <VerifiedReviews intro={REVIEW_INTRO} />
 
       {/* ─── FAQ ─── */}
-      <section className="py-14 lg:py-20 bg-slate-50/60 border-t border-slate-100">
+      <section id="faq" className="py-14 lg:py-20 bg-slate-50/60 border-t border-slate-100 scroll-mt-20">
         <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
             <div>
