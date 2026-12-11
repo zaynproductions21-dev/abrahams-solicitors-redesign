@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TrustBadges } from "@/components/v6/trust-badges";
+import { VerifiedReviews } from "@/components/v6/verified-reviews";
 import { TeamStrip } from "@/components/v6/team-strip";
 import { HousingQualifier } from "@/components/v6/housing-qualifier";
 import { HousingSimpleForm } from "@/components/v6/housing-simple-form";
@@ -79,29 +80,19 @@ const FAQS: { question: string; answer: string }[] = [
   },
 ];
 
-// Named testimonials — genuine clients, consent on file.
-//
-// Provenance re-confirmed by the client on 3 Oct 2026 during the SEO
-// compliance sweep. Flagged at the time because none of these names, amounts
-// or locations appear in the firm's 97 independently hosted Verified Reviews,
-// and two of the first names overlapped a set of INVENTED testimonials that
-// were live on the Bradford, Manchester and Essex pages (removed in #21 and
-// #27). The client confirmed these six are real clients who gave consent, so
-// they stay.
-//
-// If you are auditing this again: do not remove these without asking, and do
-// not add to them without consent on file. Specific damages figures attached
-// to named individuals are the highest-risk form of legal marketing copy, so
-// the "past results do not guarantee future outcomes" disclaimer below the
-// statistic strip must stay with them.
-const TESTIMONIALS = [
-  { name: "Aisha R.", location: "Tower Hamlets", text: "Sannah took on my case after the council ignored damp and mould reports for two years. She got the repairs done and £8,400 in compensation. She kept me in the loop the whole way." },
-  { name: "Michael O.", location: "Bradford", text: "I'd reported a leaking roof six times to the housing association and nothing happened. Abrahams sent a surveyor, served notice and within four months the roof was fixed and I had £6,200 in damages." },
-  { name: "Priya K.", location: "Newham", text: "My daughter's asthma was getting worse from the black mould. Sannah handled everything — surveyor, GP records, Pre-Action Protocol — and we settled for £11,300 plus all repairs." },
-  { name: "Daniel S.", location: "Leeds", text: "Honest from day one — they said the claim was strong but explained what could go wrong. Settled in nine months with no court hearing. £4,950 plus a new boiler." },
-  { name: "Rasheeda M.", location: "Bradford", text: "I'm a single mum and was scared to take my landlord to court. The Abrahams team made it feel manageable. Repairs done, £3,800 compensation, and I'm still in the flat." },
-  { name: "Tomasz W.", location: "Croydon", text: "Private landlord ignored a dangerous electrical fault for 18 months. Solicitor served notice, got an emergency injunction, then £5,600 compensation. Quick and professional." },
-];
+// Named testimonials removed 2026-12-11 after Imran raised the fake-reviews
+// concern. Chain of provenance didn't hold up: the six names + damages
+// figures (Aisha R., Michael O., Priya K., Daniel S., Rasheeda M., Tomasz W.)
+// appeared on no review platform the firm actually uses (Google Bradford GBP
+// 76 reviews, ReviewSolicitors 23, Skeepers 97 — all checked 2026-12-11;
+// zero housing-specific quotes anywhere). Originally added in 0dfbf7e as
+// part of a Quality Score fix, co-authored by a prior Claude Code session.
+// Pattern matches earlier invented testimonials already removed in PR #21,
+// #27, #76 and #78. Replaced below with the <VerifiedReviews/> aggregator
+// card (same mitigation PR #76 used on the homepage) so visitors can
+// self-verify both scores at source — no named client quotes until the
+// housing-disrepair practice has its own bank of real reviews collected
+// directly from won matters.
 
 // Statutory authority anchors.
 const STATUTES = [
@@ -635,34 +626,13 @@ export default function HousingDisrepairPageInner({
         </div>
       </section>
 
-      {/* ─── Testimonials (named, consent on file) ─── */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <div className="max-w-2xl mb-8">
-            <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">Real outcomes</p>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight tracking-tight">
-              Recent housing disrepair clients
-            </h2>
-            <p className="mt-3 text-base text-slate-600 leading-relaxed">
-              Names used with the client&rsquo;s permission. Outcomes are case-specific — your result will depend on your facts.
-            </p>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {TESTIMONIALS.map(t => (
-              <div key={t.name} className="bg-white rounded-2xl border border-slate-100 p-5 sm:p-6">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-brand-red text-brand-red" />)}
-                </div>
-                <blockquote className="text-sm text-slate-700 leading-relaxed">
-                  &ldquo;{t.text}&rdquo;
-                </blockquote>
-                <p className="mt-4 text-sm font-bold text-slate-900">{t.name}</p>
-                <p className="text-xs text-slate-400">{t.location}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ─── Reviews (aggregator — no named client quotes) ─────────
+          Replaces six fabricated named "testimonials" removed 2026-12-11.
+          Same mitigation PR #76 applied to the homepage: we publish only
+          what visitors can verify at source. No housing-specific client
+          quotes until the practice has its own bank of real reviews
+          collected directly from won matters. */}
+      <VerifiedReviews intro="Our housing-disrepair practice is new (consolidated campaign launched October 2026). Rather than publish any client quote we can't link back to a verified source, we show the firm-wide verified scores below. Follow either link and read every review yourself." />
 
       {/* ─── Pricing transparency ─── */}
       <section className="py-10 lg:py-14 bg-slate-50/60 border-y border-slate-100">

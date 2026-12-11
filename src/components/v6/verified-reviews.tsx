@@ -18,27 +18,30 @@
  */
 import Link from "next/link";
 import { Star, ArrowRight } from "lucide-react";
+import { GOOGLE_REVIEWS, VERIFIED_REVIEWS } from "@/lib/review-stats";
 
-export const SKEEPERS_URL =
-  "https://www.verified-reviews.co.uk/reviews/abrahamssolicitors.co.uk";
-export const BRADFORD_GBP_URL =
-  "https://www.google.com/maps?cid=15089368944767082385";
+// Numbers come from /src/lib/review-stats.ts — the single source of truth.
+// Previously this file carried its own hardcoded "4.9 / 97" and "4.7 / 60"
+// which drifted from the audited figures (and the Google count stayed at 60
+// after Google had moved to 76). Reading from one place ends the drift.
+export const SKEEPERS_URL = VERIFIED_REVIEWS.url;
+export const BRADFORD_GBP_URL = GOOGLE_REVIEWS.url;
 
 export const REVIEW_SOURCES = [
   {
     platform: "Verified Reviews (Skeepers)",
-    rating: "4.9",
-    count: 97,
+    rating: VERIFIED_REVIEWS.rating.toFixed(1),
+    count: VERIFIED_REVIEWS.count,
     note: "Collected and hosted independently. We can reply to a review — we cannot edit or delete one.",
-    href: SKEEPERS_URL,
-    cta: "Read all 97 at source",
+    href: VERIFIED_REVIEWS.url,
+    cta: `Read all ${VERIFIED_REVIEWS.count} at source`,
   },
   {
     platform: "Google Business Profile",
-    rating: "4.7",
-    count: 60,
+    rating: GOOGLE_REVIEWS.rating.toFixed(1),
+    count: GOOGLE_REVIEWS.count,
     note: "Left on the Google listing for our Bradford office at Listerhills Science Park.",
-    href: BRADFORD_GBP_URL,
+    href: GOOGLE_REVIEWS.url,
     cta: "Read the Google reviews",
   },
 ];

@@ -1,5 +1,6 @@
 import { ExternalLink, Shield, Star } from "lucide-react";
 import { RevealOnScroll } from "./reveal-on-scroll";
+import { GOOGLE_REVIEWS, REVIEWSOLICITORS, VERIFIED_REVIEWS } from "@/lib/review-stats";
 
 type Badge = {
   label: string;
@@ -21,35 +22,32 @@ const BADGES: Badge[] = [
     icon: "sra",
   },
   {
-    // 4.7 from 73, read from the Google Business Profile API on 25 Nov 2026
-    // (4.7 from 63 when first corrected on 19 Oct — the count keeps moving,
-    // which is why the figures now live in src/lib/review-stats.ts).
-    // Was published as "5.0 · 5-star rated" on all 29 pages that render this
-    // component — and the href below goes straight to the real listing, so a
-    // reader clicking through saw 4.7 under a claimed 5.0. An overstated rating
-    // that the linked source contradicts is worse than publishing none.
+    // Google rating + count now read from src/lib/review-stats.ts
+    // (single source of truth). When the figure moves, update that file,
+    // not this one. Was overstated as "5.0 · 5-star rated" across 29 pages
+    // until the 19 Oct 2026 correction.
     label: "Google Reviews",
     sublabel: "Bradford office listing",
-    rating: "4.7",
-    reviews: "73 reviews",
-    href: "https://search.google.com/local/reviews?placeid=ChIJ8zDryFHne0gRkR-nvRs1aNE",
+    rating: GOOGLE_REVIEWS.rating.toFixed(1),
+    reviews: `${GOOGLE_REVIEWS.count} reviews`,
+    href: GOOGLE_REVIEWS.url,
     icon: "google",
   },
   {
-    // 4.8 from 22, read off the linked ReviewSolicitors listing on 19 Oct 2026.
-    // Was published as "5.0 · 19 reviews".
+    // ReviewSolicitors — same source-of-truth rule; was overstated as
+    // "5.0 · 19 reviews" before the audit.
     label: "ReviewSolicitors",
     sublabel: "Independent legal reviews",
-    rating: "4.8",
-    reviews: "22 reviews",
-    href: "https://www.reviewsolicitors.co.uk/west-yorkshire/bradford/abrahams-yorkshire-limited",
+    rating: REVIEWSOLICITORS.rating.toFixed(1),
+    reviews: `${REVIEWSOLICITORS.count} reviews`,
+    href: REVIEWSOLICITORS.url,
     icon: "reviewsolicitors",
   },
   {
     label: "Verified Reviews",
     sublabel: "Independent client feedback",
-    rating: "4.9",
-    reviews: "97 reviews",
+    rating: VERIFIED_REVIEWS.rating.toFixed(1),
+    reviews: `${VERIFIED_REVIEWS.count} reviews`,
     href: "/reviews/",
     icon: "skeepers",
   },

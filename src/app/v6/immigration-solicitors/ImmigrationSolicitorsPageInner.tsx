@@ -27,6 +27,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TrustBadges } from "@/components/v6/trust-badges";
+import { VerifiedReviews } from "@/components/v6/verified-reviews";
 import { HoneypotInput } from "@/components/v6/honeypot-input";
 import { GclidField, MsclkidField, UtmFields } from "@/components/v6/gclid-field";
 import { useSpamGuard } from "@/lib/spam-client";
@@ -83,23 +84,14 @@ const FIXED_FEES = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    name: "Daniel & Sara",
-    service: "Partner route appeal",
-    text: "After a brutal refusal we were close to giving up. Imran walked us through the grounds line by line, rebuilt the evidence pack, and won the appeal. Honest from day one — never sold us a result he couldn't deliver.",
-  },
-  {
-    name: "Priya",
-    service: "FLR(M) extension",
-    text: "The £29,000 financial threshold change happened mid-way through our planning. We were panicking. Direct contact with the solicitor throughout — no call centres, no junior handlers. Approved in 6 weeks.",
-  },
-  {
-    name: "Marek",
-    service: "Skilled Worker → ILR",
-    text: "10 years on Skilled Worker, then a sponsor licence revocation that nearly derailed everything. Abrahams got the variation through inside the 60-day grace period and then the ILR a year later. Worth every penny.",
-  },
-];
+// Named client testimonials removed 2026-12-11 after Imran raised the
+// fake-reviews concern. The three that lived here — "Daniel & Sara",
+// "Priya", "Marek" — are literally the same names the auditor of
+// verified-reviews.tsx (see that file's leading comment) flagged as
+// INVENTED and already removed from the Bradford / Manchester / Essex
+// city pages. They had migrated back onto the main immigration page.
+// Replaced below with <VerifiedReviews/> — the same mitigation the
+// homepage and the three city pages already use.
 
 const FAQS = [
   {
@@ -529,35 +521,11 @@ export default function ImmigrationSolicitorsPageInner() {
 
       <TrustBadges />
 
-      {/* ─── Reviews block ─── council mandate: above-fold-ish, before content */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-8">
-          <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">What clients say</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight tracking-tight">
-            4.9 out of 5 from 97 verified reviews
-          </h2>
-          <div className="mt-3 flex items-center gap-1 text-amber-500">
-            {[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-amber-500" />)}
-            <span className="ml-2 text-xs text-slate-500 font-semibold">Google 4.7 (73) &middot; ReviewSolicitors 4.8 (22) &middot; Skeepers 4.9 (97)</span>
-          </div>
-
-          <div className="mt-6 grid md:grid-cols-3 gap-4">
-            {TESTIMONIALS.map((t) => (
-              <div key={t.name} className="bg-white rounded-2xl border border-slate-100 p-5 sm:p-6">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />)}
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed italic">&ldquo;{t.text}&rdquo;</p>
-                <div className="mt-4 pt-3 border-t border-slate-100">
-                  <p className="text-xs font-bold text-slate-900">{t.name}</p>
-                  <p className="text-[11px] text-slate-500">{t.service}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[11px] text-slate-400">Verified clients. Names abbreviated at client request. Past results do not guarantee future outcomes.</p>
-        </div>
-      </section>
+      {/* ─── Reviews (aggregator — no named client quotes) ─────────
+          Replaces three fabricated named "testimonials" removed 2026-12-11.
+          See constant tombstone comment above the component for the full
+          chain of custody. */}
+      <VerifiedReviews />
 
       {/* ─── Fixed-fee table ─── council mandate: kill vague pricing */}
       <section className="py-10 lg:py-14 bg-slate-50/60 border-y border-slate-100">

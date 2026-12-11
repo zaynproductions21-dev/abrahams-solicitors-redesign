@@ -39,15 +39,17 @@ export type ReviewSource = {
 };
 
 /**
- * Read from the Google Business Profile API on 25 Nov 2026:
- * averageRating 4.7, totalReviewCount 73 (was 63 on 19 Oct).
+ * Read from the Google Business Profile directly in Chrome on 11 Dec 2026:
+ * 4.8 from 76 reviews (was 4.7 / 73 on 25 Nov, 4.7 / 63 on 19 Oct).
+ * Re-read during the testimonials-audit cleanup (see CLAUDE.md
+ * "Review content policy" and the 2026-12-11 remove-fake-testimonials PR).
  */
 export const GOOGLE_REVIEWS: ReviewSource = {
   platform: "Google",
-  rating: 4.7,
-  count: 73,
+  rating: 4.8,
+  count: 76,
   url: "https://search.google.com/local/reviews?placeid=ChIJ8zDryFHne0gRkR-nvRs1aNE",
-  verifiedOn: "2026-11-25",
+  verifiedOn: "2026-12-11",
 };
 
 /**
@@ -63,17 +65,16 @@ export const VERIFIED_REVIEWS: ReviewSource = {
 };
 
 /**
- * Read from the listing on 19 Oct 2026: 4.8 from 22 (published as "5.0 · 19"
- * until then). The listing now refuses automated requests, so this could not
- * be re-read on 25 Nov — the date below is deliberately the last date it was
- * actually seen, not today. Check it by hand before leaning on it.
+ * Read by hand from the listing on 11 Dec 2026: 4.8 from 23 (was 4.8 / 22 on
+ * 19 Oct). The listing refuses automated requests, so this figure must be
+ * re-read in a browser by a human before being changed.
  */
 export const REVIEWSOLICITORS: ReviewSource = {
   platform: "ReviewSolicitors",
   rating: 4.8,
-  count: 22,
+  count: 23,
   url: "https://www.reviewsolicitors.co.uk/west-yorkshire/bradford/abrahams-yorkshire-limited",
-  verifiedOn: "2026-10-19",
+  verifiedOn: "2026-12-11",
 };
 
 /** "4.9 from 97 reviews" */
