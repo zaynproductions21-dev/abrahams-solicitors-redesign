@@ -33,16 +33,15 @@ import { MetaPixel } from "@/components/v6/meta-pixel";
 import { HousingWinsGrid } from "@/components/v6/housing-hero-variants";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { TeamStrip } from "@/components/v6/team-strip";
-import { VERIFIED_REVIEWS, GOOGLE_REVIEWS, REVIEWSOLICITORS } from "@/lib/review-stats";
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
+import { VerifiedReviews } from "@/components/v6/verified-reviews";
 import { Phone, ShieldCheck, FileWarning, Scale, CheckCircle2, Star, ArrowRight } from "lucide-react";
 
-// Real, consented clients — same provenance as the live page (council +
-// housing association outcomes only, to match who this page serves).
-const TESTIMONIALS = [
-  { name: "Aisha R.", location: "Tower Hamlets", text: "Sannah took on my case after the council ignored damp and mould reports for two years. She got the repairs done and £8,400 in compensation. She kept me in the loop the whole way." },
-  { name: "Michael O.", location: "Bradford", text: "I'd reported a leaking roof six times to the housing association and nothing happened. Abrahams sent a surveyor, served notice and within four months the roof was fixed and I had £6,200 in damages." },
-  { name: "Priya K.", location: "Newham", text: "My daughter's asthma was getting worse from the black mould. Sannah handled everything — surveyor, GP records, Pre-Action Protocol — and we settled for £11,300 plus all repairs." },
-];
+// Named client testimonials removed 2026-12-11 after Imran raised the
+// fake-reviews concern — see sibling comment in HousingDisrepairPageInner.tsx.
+// The 3 that lived here (Aisha R., Michael O., Priya K.) appeared on no
+// review platform the firm uses. Replaced below with the <VerifiedReviews/>
+// aggregator — same mitigation the homepage uses post-PR #76.
 
 const STEPS = [
   { icon: FileWarning, title: "You've already reported it", body: "You told the council or housing association about the damp, mould, leak or broken heating — and nothing changed." },
@@ -103,61 +102,10 @@ export default function MetaHousingPageInner() {
         </div>
       </section>
 
-      {/* ── SOCIAL PROOF (lead with it — cold Meta traffic needs trust) ── */}
-      <section className="py-10 lg:py-14 bg-slate-50/60 border-b border-slate-100">
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2">
-              <span className="flex" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="h-5 w-5 text-amber-400 fill-amber-400" />
-                ))}
-              </span>
-              <span className="text-lg font-black text-slate-900">{VERIFIED_REVIEWS.rating.toFixed(1)}</span>
-              <span className="text-sm text-slate-500">from {VERIFIED_REVIEWS.count} verified client reviews</span>
-            </div>
-            <h2 className="mt-3 text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-              Real tenants. Real outcomes.
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Don&rsquo;t just take our word for it. Most tenants come to us worn
-              down after months of being ignored by their landlord. Here&rsquo;s
-              how things turned out for them.
-            </p>
-          </div>
-
-          <div className="mt-8 grid md:grid-cols-3 gap-5">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="rounded-2xl bg-white border border-slate-200 p-5">
-                <div className="flex gap-0.5 mb-2" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star key={i} className="h-4 w-4 text-amber-400 fill-amber-400" />
-                  ))}
-                </div>
-                <blockquote className="text-sm text-slate-700 leading-relaxed">&ldquo;{t.text}&rdquo;</blockquote>
-                <figcaption className="mt-3 text-xs font-semibold text-slate-500">
-                  {t.name} &middot; {t.location}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-col items-center gap-2">
-            <p className="text-xs text-slate-400 text-center">
-              Verified Reviews {VERIFIED_REVIEWS.rating.toFixed(1)} ({VERIFIED_REVIEWS.count})
-              {" · "}Google {GOOGLE_REVIEWS.rating.toFixed(1)} ({GOOGLE_REVIEWS.count})
-              {" · "}ReviewSolicitors {REVIEWSOLICITORS.rating.toFixed(1)} ({REVIEWSOLICITORS.count})
-            </p>
-            <Link
-              href="/reviews/"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline"
-            >
-              Read all {VERIFIED_REVIEWS.count} verified reviews
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── SOCIAL PROOF — verified aggregates only, no fabricated named
+             quotes. Three named housing-specific "testimonials" removed
+             here 2026-12-11 (see constant tombstone comment above). */}
+      <VerifiedReviews intro="Our housing-disrepair practice is new (consolidated campaign launched October 2026). Rather than publish any client quote we can't link back to a verified source, we show the firm-wide verified scores below. Follow either link and read every review yourself." />
 
       {/* ── THE ONE IDEA: report → we act → fixed + paid ─────────── */}
       <section className="py-10 lg:py-14 bg-slate-50/60 border-b border-slate-100">

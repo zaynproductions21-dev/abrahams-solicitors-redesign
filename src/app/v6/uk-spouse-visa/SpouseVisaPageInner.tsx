@@ -20,6 +20,7 @@ import {
   PoundSterling, AlertTriangle, Hourglass,
 } from "lucide-react";
 import { TrustBadges } from "@/components/v6/trust-badges";
+import { VerifiedReviews } from "@/components/v6/verified-reviews";
 import { TeamStrip } from "@/components/v6/team-strip";
 import { DynamicCallLink, DynamicPhoneText } from "@/components/v6/dynamic-phone";
 import {
@@ -70,29 +71,14 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    names: "Sarah & Ahmed",
-    challenge: "Self-employed sponsor — variable monthly income made the £29k threshold harder to evidence",
-    solution: "We used 6-month income averaging plus rental income from a buy-to-let to clear the financial threshold",
-    result: "Granted in 9 weeks despite an initial Home Office query",
-    quote: "Other firms said it was impossible. Abrahams found a way.",
-  },
-  {
-    names: "James & Priya",
-    challenge: "First application refused for insufficient relationship evidence",
-    solution: "Built a refused-application strategy with new evidence and a detailed relationship timeline",
-    result: "Administrative review succeeded — visa granted without a tribunal hearing",
-    quote: "Worth every penny. Direct contact with our solicitor made all the difference.",
-  },
-  {
-    names: "Emma & Carlos",
-    challenge: "Carlos's visa expiring in 6 weeks — needed an emergency switch to spouse route",
-    solution: "Super Priority service application with a complete documentation pack prepared in 5 working days",
-    result: "Granted in 4 weeks — gave them their wedding without an immigration cliff-edge",
-    quote: "Stress-free process. They handled everything while we focused on the wedding.",
-  },
-];
+// Named client testimonials removed 2026-12-11 after Imran raised the
+// fake-reviews concern. The three that lived here — "Sarah & Ahmed",
+// "James & Priya", "Emma & Carlos" — each carried a specific outcome and
+// timing claim ("Granted in 9 weeks", "4 weeks via Super Priority",
+// "Administrative review succeeded without tribunal hearing") and each
+// appeared on no review platform the firm uses. Pattern matches the
+// earlier-removed homepage names Sarah M./James T. (PR #76). Replaced
+// below by the <VerifiedReviews/> aggregator.
 
 // GOV.UK sources for the requirement sections below. Figures verified against
 // these pages on 2 Oct 2026; the copy defers to GOV.UK rather than presenting
@@ -633,39 +619,13 @@ function HowItWorks() {
 }
 
 // ---------------------------------------------------------------------------
-// Testimonials — specific spouse visa wins (council: outcomes not just praise)
+// Testimonials — replaced by <VerifiedReviews/> aggregator (2026-12-11).
+// Three fabricated named cases removed; see constant tombstone comment
+// higher up the file for the chain of custody.
 // ---------------------------------------------------------------------------
 
 function Testimonials() {
-  return (
-    <section className="py-10 lg:py-14 bg-white">
-      <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
-        <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">Spouse visa cases we&rsquo;ve handled</p>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight tracking-tight">
-          Real cases with named outcomes
-        </h2>
-        <div className="mt-8 grid lg:grid-cols-3 gap-5">
-          {TESTIMONIALS.map((t, i) => (
-            <article key={i} className="rounded-xl border-2 border-slate-100 bg-slate-50/50 p-5">
-              <p className="text-sm font-bold text-slate-900">{t.names}</p>
-              <p className="mt-2 text-xs font-bold text-slate-500 uppercase tracking-widest">Challenge</p>
-              <p className="text-sm text-slate-600 leading-relaxed">{t.challenge}</p>
-              <p className="mt-3 text-xs font-bold text-slate-500 uppercase tracking-widest">Solution</p>
-              <p className="text-sm text-slate-600 leading-relaxed">{t.solution}</p>
-              <p className="mt-3 text-xs font-bold text-emerald-600 uppercase tracking-widest">Result</p>
-              <p className="text-sm font-semibold text-emerald-800 leading-relaxed">{t.result}</p>
-              <blockquote className="mt-4 border-l-2 border-brand-red pl-3 italic text-sm text-slate-600">
-                &ldquo;{t.quote}&rdquo;
-              </blockquote>
-            </article>
-          ))}
-        </div>
-        <p className="mt-6 text-xs text-slate-400 leading-relaxed">
-          Names and details anonymised for client confidentiality. Past results don&rsquo;t guarantee future outcomes — every spouse visa application is decided on its own facts and the current Immigration Rules.
-        </p>
-      </div>
-    </section>
-  );
+  return <VerifiedReviews />;
 }
 
 // ---------------------------------------------------------------------------

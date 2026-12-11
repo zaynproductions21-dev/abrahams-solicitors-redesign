@@ -21,6 +21,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { TrustBadges } from "@/components/v6/trust-badges";
+import { VerifiedReviews } from "@/components/v6/verified-reviews";
 import { TeamStrip } from "@/components/v6/team-strip";
 import { AdequateMaintenanceCallout } from "@/components/v6/adequate-maintenance-callout";
 import { HoneypotInput } from "@/components/v6/honeypot-input";
@@ -663,53 +664,14 @@ export default function FlrVisaExtensionPageInner() {
         </div>
       </section>
 
-      {/* ─── Section 7 — Reviews ─── */}
-      <section className="py-10 lg:py-14">
-        <div className="max-w-[1100px] mx-auto px-6 lg:px-8">
-          <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-3">Reviews</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight tracking-tight">
-            Clients who&rsquo;ve been through the process
-          </h2>
-          <div className="mt-5 flex items-center gap-2 text-sm text-slate-600">
-            <div className="flex gap-1">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-4 w-4 text-amber-500 fill-amber-500" />
-              ))}
-            </div>
-            <span><strong className="text-slate-900">4.9 out of 5</strong> from 97 reviews.</span>
-          </div>
-
-          <div className="mt-6 grid md:grid-cols-3 gap-4">
-            {[
-              {
-                name: "Priya & Daniel",
-                text: "Our first spouse visa we did ourselves and got lucky. For FLR(M) we used Abrahams and felt the difference straight away — Humaira knew exactly which payslips would and wouldn't count toward the threshold. Approved in 6 weeks.",
-              },
-              {
-                name: "Marek",
-                text: "We&rsquo;d been refused once for missing financial evidence. Abrahams rebuilt the bundle from scratch, explained what went wrong, and the second application went through cleanly. Fixed fee, no surprises.",
-              },
-              {
-                name: "Aisha",
-                text: "The £29,000 change happened mid-way through our planning and we panicked. Humaira walked us through how to combine income and savings to meet the new threshold. No call centres — direct solicitor access throughout.",
-              },
-            ].map((r) => (
-              <div key={r.name} className="bg-white rounded-2xl border border-slate-100 p-5 sm:p-6">
-                <div className="flex gap-1 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
-                  ))}
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed italic">&ldquo;{r.text}&rdquo;</p>
-                <p className="mt-3 text-xs font-bold text-slate-900">{r.name}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-4 text-[11px] text-slate-400">
-            Verified clients. First names only at client request. Past results do not guarantee future outcomes.
-          </p>
-        </div>
-      </section>
+      {/* ─── Section 7 — Reviews (aggregator) ─────────────────────
+          Three named "testimonials" removed 2026-12-11 — "Priya & Daniel",
+          "Marek", "Aisha" — all three names on the invented-list the
+          previous audit of verified-reviews.tsx flagged. Replaced with
+          the same <VerifiedReviews/> aggregator used on the homepage,
+          /housing-disrepair/, /immigration-solicitors/, /uk-spouse-visa/
+          and the three city LPs. */}
+      <VerifiedReviews />
 
       {/* ─── Section 8 — Meet your solicitor ─── */}
       <section className="py-10 lg:py-14 bg-slate-50/60 border-y border-slate-100">
