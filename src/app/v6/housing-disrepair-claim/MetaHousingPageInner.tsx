@@ -29,7 +29,7 @@
 import Link from "next/link";
 import { DynamicCallLink } from "@/components/v6/dynamic-phone";
 import { MetaHousingGateForm } from "@/components/v6/meta-housing-gate-form";
-import { MetaPixel } from "@/components/v6/meta-pixel";
+import { MetaPixel, metaTrack } from "@/components/v6/meta-pixel";
 import { HousingWinsGrid } from "@/components/v6/housing-hero-variants";
 import { TrustBadges } from "@/components/v6/trust-badges";
 import { TeamStrip } from "@/components/v6/team-strip";
@@ -91,6 +91,7 @@ export default function MetaHousingPageInner() {
                 className="mt-5 hidden lg:inline-flex items-center gap-2 text-sm font-bold text-brand-red hover:underline"
                 showIcon
                 iconClassName="h-4 w-4"
+                onClick={() => metaTrack("Contact", { content_category: "housing-disrepair", content_name: "call_click" })}
               />
             </div>
 
@@ -175,6 +176,7 @@ export default function MetaHousingPageInner() {
           className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-red text-white font-bold text-sm h-12"
           showText={false}
           ariaLabel="Call a solicitor now"
+          onClick={() => metaTrack("Contact", { content_category: "housing-disrepair", content_name: "call_click_sticky" })}
         >
           <Phone className="h-4 w-4" />
           Call
