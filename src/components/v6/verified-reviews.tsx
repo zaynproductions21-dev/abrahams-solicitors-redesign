@@ -10,15 +10,20 @@
  * YMYL pages are an SRA Code of Conduct problem before they are an SEO one.
  *
  * What is published here instead is only what a visitor can verify by
- * following the link. Both figures are real: the Skeepers listing for
- * abrahamssolicitors.co.uk emits ratingValue 4.9 / reviewCount 97, and the
- * Bradford Google Business Profile shows 4.7 from 60.
+ * following the link.
+ *
+ * On the Skeepers figure: the certificate page's structured data emits
+ * ratingValue 4.9 next to an all-time reviewCount of 97, but the rendered
+ * listing states the 4.9 is "based on 63 reviews from the last 12 months".
+ * Pairing the structured data's two fields is what put "4.9 from 97" on the
+ * site until 21 Dec 2026. The rating's denominator is `count`; the all-time
+ * total is `totalReviews()`. See src/lib/review-stats.ts.
  *
  * No client quotes. We do not publish outcome claims for immigration matters.
  */
 import Link from "next/link";
 import { Star, ArrowRight } from "lucide-react";
-import { GOOGLE_REVIEWS, VERIFIED_REVIEWS } from "@/lib/review-stats";
+import { GOOGLE_REVIEWS, VERIFIED_REVIEWS, totalReviews } from "@/lib/review-stats";
 
 // Numbers come from /src/lib/review-stats.ts — the single source of truth.
 // Previously this file carried its own hardcoded "4.9 / 97" and "4.7 / 60"
@@ -34,7 +39,7 @@ export const REVIEW_SOURCES = [
     count: VERIFIED_REVIEWS.count,
     note: "Collected and hosted independently. We can reply to a review — we cannot edit or delete one.",
     href: VERIFIED_REVIEWS.url,
-    cta: `Read all ${VERIFIED_REVIEWS.count} at source`,
+    cta: `Read all ${totalReviews(VERIFIED_REVIEWS)} at source`,
   },
   {
     platform: "Google Business Profile",
