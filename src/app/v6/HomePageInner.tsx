@@ -194,7 +194,7 @@ function MobileHeroServicePicker() {
         <Phone className="h-4 w-4" />
         <DynamicPhoneText />
       </DynamicCallLink>
-      <p className="mt-2 text-center text-[11px] text-slate-400">SRA regulated · 4.9★ from 97 reviews</p>
+      <p className="mt-2 text-center text-[11px] text-slate-400">SRA regulated · {VERIFIED_REVIEWS.rating}★ from {VERIFIED_REVIEWS.count} reviews</p>
     </div>
   );
 }

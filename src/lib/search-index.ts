@@ -1,3 +1,5 @@
+import { VERIFIED_REVIEWS } from "./review-stats";
+
 // Searchable page index for the header search bar.
 // Manually maintained — when adding a new public page, add it here too.
 //
@@ -67,7 +69,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   { title: "About Us", href: "/about-us/", description: "SRA-regulated firm based in Bradford & London", category: "Firm" },
   { title: "Our Team", href: "/our-team/", description: "Meet the solicitors and paralegals", category: "Firm", keywords: ["solicitor", "lawyer", "people", "staff"] },
   { title: "Our Fees", href: "/our-fees/", description: "Fixed fees and no-win-no-fee — transparent pricing", category: "Firm", keywords: ["price", "cost", "how much", "fees"] },
-  { title: "Reviews", href: "/reviews/", description: "4.9★ from 97 verified client reviews", category: "Firm", keywords: ["testimonials", "feedback", "ratings", "verified"] },
+  { title: "Reviews", href: "/reviews/", description: `${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} verified client reviews`, category: "Firm", keywords: ["testimonials", "feedback", "ratings", "verified"] },
   { title: "Contact Us", href: "/contact-us/", description: "Phone, email, office address, opening hours", category: "Firm", keywords: ["phone", "email", "address", "office"] },
   { title: "Free Consultation", href: "/free-consultation/", description: "Book a free 30-minute call with a named solicitor", category: "Firm", keywords: ["book", "consultation", "appointment", "free call"] },
   { title: "Careers", href: "/careers/", description: "Job openings at Abrahams Solicitors", category: "Firm", keywords: ["jobs", "hiring", "vacancy", "work for us"] },

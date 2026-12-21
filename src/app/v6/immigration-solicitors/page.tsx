@@ -27,11 +27,15 @@
 
 import type { Metadata } from "next";
 import ImmigrationSolicitorsPageInner from "./ImmigrationSolicitorsPageInner";
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 
 export const metadata: Metadata = {
-  title: "UK Immigration Solicitors — SRA-Regulated, 4.9★ from 97 Reviews | Abrahams",
+  // Rating paired with its own denominator, from review-stats.ts. Was
+  // "4.9★ from 97", which the listing does not support (the 4.9 covers 63
+  // reviews from the last 12 months; 97 is the all-time total).
+  title: `UK Immigration Solicitors — SRA-Regulated, ${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} Reviews | Abrahams`,
   description:
-    "UK immigration solicitors. SRA-regulated firm #809071. Direct solicitor access — no call centres. Fixed fees from £750. 4.9★ from 97 verified reviews. Free 30-min consultation with named solicitor.",
+    `UK immigration solicitors. SRA-regulated firm #809071. Direct solicitor access — no call centres. Fixed fees from £750. ${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} verified reviews. Free 30-min consultation with named solicitor.`,
   alternates: {
     canonical: "https://www.abrahamssolicitors.co.uk/immigration-solicitors/",
   },

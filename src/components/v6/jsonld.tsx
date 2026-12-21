@@ -6,8 +6,10 @@
 // Google Business Profile as directed; Google records the street line as
 // "Unit 2c 9, 15 Elthorne Rd" and the lost hyphen is restored here.
 //
-// No sameAs to that profile: it rates 1.0 from one review against Bradford's
-// 4.7 from 73, and that is the client's call to make first.
+// No sameAs to that profile: read on 21 Dec 2026 it rates 3.0 from 2 reviews
+// against Bradford's 4.8, and that is the client's call to make first.
+// (It was 1.0 from 1 when this note was written; it is a live listing, so
+// re-read it before acting on the figure.)
 const LONDON_MEETING_PLACE = {
   "@type": "Place",
   name: "Abrahams Solicitors — London (meetings by appointment)",
@@ -23,6 +25,7 @@ const LONDON_MEETING_PLACE = {
 };
 
 import { team } from "@/lib/team";
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 
 // Utility: render a JSON-LD <script> tag. Use it inside layouts or pages.
 
@@ -128,13 +131,24 @@ export function organisationSchema() {
           { "@type": "PropertyValue", name: "Companies House", value: "12942685" },
         ],
         priceRange: "££",
+        // Verified Reviews (Skeepers), read from review-stats.ts so this can
+        // no longer drift from the rest of the site.
+        //
+        // reviewCount/ratingCount are the RATING'S OWN DENOMINATOR, not the
+        // all-time total. Until 21 Dec 2026 this hardcoded ratingValue 4.9
+        // against reviewCount 97, but the listing computes the 4.9 from 63
+        // reviews (last 12 months) and reports 97 as the all-time figure.
+        // That made this the machine-readable version of a rating claim the
+        // named source does not support — the worst place to carry it, since
+        // it is eligible for star rich results. Never reintroduce
+        // totalReviews() here.
         aggregateRating: {
           "@type": "AggregateRating",
-          ratingValue: "4.9",
+          ratingValue: String(VERIFIED_REVIEWS.rating),
           bestRating: "5",
           worstRating: "1",
-          reviewCount: "97",
-          ratingCount: "97",
+          reviewCount: String(VERIFIED_REVIEWS.count),
+          ratingCount: String(VERIFIED_REVIEWS.count),
         },
         sameAs: [
           BRADFORD_GBP_URL,

@@ -17,6 +17,7 @@
  * Pricing: From £900 + VAT + Home Office fee (£1,048).
  */
 
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -377,7 +378,7 @@ export default function FlrVisaExtensionPageInner() {
                   <ShieldCheck className="h-4 w-4 text-brand-red" /> SRA #809071
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Star className="h-4 w-4 text-amber-500 fill-amber-500" /> 4.9 from 97 reviews
+                  <Star className="h-4 w-4 text-amber-500 fill-amber-500" /> {VERIFIED_REVIEWS.rating} from {VERIFIED_REVIEWS.count} reviews
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <PoundSterling className="h-4 w-4 text-brand-red" />
