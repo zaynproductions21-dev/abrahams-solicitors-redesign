@@ -23,6 +23,7 @@
  * Phone: 0203 355 9823.
  */
 
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -377,7 +378,7 @@ export default function ImmigrationSolicitorsPageInner() {
                   <ShieldCheck className="h-3 w-3" /> SRA-Regulated #809071
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold bg-amber-50 text-amber-800 px-3 py-1 rounded-full border border-amber-200">
-                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> 4.9 / 5 &middot; 97 reviews
+                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> {VERIFIED_REVIEWS.rating} / 5 &middot; {VERIFIED_REVIEWS.count} reviews
                 </span>
               </div>
 

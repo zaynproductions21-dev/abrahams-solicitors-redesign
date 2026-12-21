@@ -15,7 +15,7 @@ import { useSpamGuard } from "@/lib/spam-client";
 import { submitEnquiry } from "@/lib/publishos";
 import { JsonLd, faqPageSchema } from "@/components/v6/jsonld";
 import { SkeepersListWidget } from "@/components/v6/skeepers-list-widget";
-import { VERIFIED_REVIEWS, GOOGLE_REVIEWS } from "@/lib/review-stats";
+import { VERIFIED_REVIEWS, GOOGLE_REVIEWS, totalReviews } from "@/lib/review-stats";
 import { MarketingOptIn } from "@/components/v6/marketing-opt-in";
 import {
   Phone, Star, Scale, Home, ArrowRight, MapPin,
@@ -194,7 +194,7 @@ function MobileHeroServicePicker() {
         <Phone className="h-4 w-4" />
         <DynamicPhoneText />
       </DynamicCallLink>
-      <p className="mt-2 text-center text-[11px] text-slate-400">SRA regulated · 4.9★ from 97 reviews</p>
+      <p className="mt-2 text-center text-[11px] text-slate-400">SRA regulated · {VERIFIED_REVIEWS.rating}★ from {VERIFIED_REVIEWS.count} reviews</p>
     </div>
   );
 }
@@ -486,7 +486,7 @@ export default function HomePageInner() {
               href="/reviews/"
               className="inline-flex items-center gap-2 text-sm font-bold text-brand-red hover:underline"
             >
-              Read all {VERIFIED_REVIEWS.count} verified reviews <ArrowRight className="h-4 w-4" />
+              Read all {totalReviews(VERIFIED_REVIEWS)} verified reviews <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

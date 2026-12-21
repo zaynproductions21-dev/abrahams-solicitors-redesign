@@ -1,5 +1,6 @@
 "use client";
 
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -411,12 +412,16 @@ export default function ImmigrationSolicitorBradfordPageInner() {
     // Aggregate is the independently hosted Verified Reviews (Skeepers) score
     // for abrahamssolicitors.co.uk, identified and linked in the Reviews
     // section below so a visitor can check it at source.
+    //
+    // reviewCount is the rating's own denominator, not the all-time total:
+    // the listing computes 4.9 from 63 reviews (last 12 months) and reports
+    // 97 all-time. Read from review-stats.ts; see the note there.
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "4.9",
+      ratingValue: String(VERIFIED_REVIEWS.rating),
       bestRating: "5",
       worstRating: "1",
-      reviewCount: "97",
+      reviewCount: String(VERIFIED_REVIEWS.count),
     },
     employee: BRADFORD_SOLICITORS.map(sol => ({
       "@type": "Person",
@@ -476,7 +481,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
               <div className="mt-6 flex flex-wrap gap-2">
                 {[
                   { icon: Shield, text: "SRA Regulated #809071" },
-                  { icon: Star, text: "4.9 ★ · 97 verified reviews" },
+                  { icon: Star, text: `${VERIFIED_REVIEWS.rating} ★ · ${VERIFIED_REVIEWS.count} verified reviews` },
                   { icon: PoundSterling, text: "Fixed fees from £750" },
                   { icon: MapPin, text: "Bradford office: BD7 1HR" },
                 ].map(p => (
@@ -876,7 +881,7 @@ export default function ImmigrationSolicitorBradfordPageInner() {
                 "Written fixed-fee quote before any work starts",
                 "Bradford office + UK-wide remote service",
                 "SRA-regulated firm #809071",
-                "4.9 ★ from 97 independently hosted Verified Reviews",
+                `${VERIFIED_REVIEWS.rating} ★ from ${VERIFIED_REVIEWS.count} independently hosted Verified Reviews`,
               ].map(point => (
                 <div key={point} className="flex items-center gap-3">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />

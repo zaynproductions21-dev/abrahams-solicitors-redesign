@@ -1,5 +1,6 @@
 "use client";
 
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -305,13 +306,13 @@ export default function ImmigrationSolicitorEssexPageInner() {
                 — Fixed Fees, Direct Access.
               </h1>
               <p className="mt-4 text-lg text-slate-500 leading-relaxed max-w-md">
-                SRA-regulated solicitors — not unregulated advisors — handling spouse visas, ILR, citizenship and visa refusal appeals across all of Essex. Fixed fees agreed in writing before we start, and 4.9 stars from 97 independently hosted Verified Reviews.
+                SRA-regulated solicitors — not unregulated advisors — handling spouse visas, ILR, citizenship and visa refusal appeals across all of Essex. Fixed fees agreed in writing before we start, and {VERIFIED_REVIEWS.rating} stars from {VERIFIED_REVIEWS.count} independently hosted Verified Reviews.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
                 {[
                   { icon: Shield, text: "SRA Regulated #809071" },
-                  { icon: Star, text: "4.9 ★ · 97 verified reviews" },
+                  { icon: Star, text: `${VERIFIED_REVIEWS.rating} ★ · ${VERIFIED_REVIEWS.count} verified reviews` },
                   { icon: PoundSterling, text: "Fixed fees from £750" },
                   { icon: MapPin, text: "Essex served remotely UK-wide" },
                 ].map(p => (
@@ -541,7 +542,7 @@ export default function ImmigrationSolicitorEssexPageInner() {
                 "Written fixed-fee quote before any work starts",
                 "London office + remote service across all of Essex",
                 "SRA-regulated firm #809071",
-                "4.9 ★ from 97 independently hosted Verified Reviews",
+                `${VERIFIED_REVIEWS.rating} ★ from ${VERIFIED_REVIEWS.count} independently hosted Verified Reviews`,
               ].map(point => (
                 <div key={point} className="flex items-center gap-3">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />

@@ -7,9 +7,19 @@ import { JsonLd, breadcrumbSchema } from "@/components/v6/jsonld";
 import { SkeepersListWidget } from "@/components/v6/skeepers-list-widget";
 import { FaqDetails, type FaqEntry } from "@/components/v6/faq-details";
 import type { Metadata } from "next";
+import { VERIFIED_REVIEWS, GOOGLE_REVIEWS, REVIEWSOLICITORS, totalReviews } from "@/lib/review-stats";
 
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/reviews/";
 const SKEEPERS_PUBLIC_URL = "https://www.verified-reviews.co.uk/reviews/abrahamssolicitors.co.uk";
+
+// Two counts, deliberately. The listing computes its 4.9 from the last 12
+// months (63 reviews) and separately reports 97 all time. REVIEW_RATED_ON is
+// the only one that may sit next to REVIEW_AVERAGE; REVIEW_TOTAL is for
+// "read all N" copy. Pairing the average with the total is what put
+// "4.9 from 97" across the site until 21 Dec 2026 — see review-stats.ts.
+const REVIEW_AVERAGE = VERIFIED_REVIEWS.rating;
+const REVIEW_RATED_ON = VERIFIED_REVIEWS.count;
+const REVIEW_TOTAL = totalReviews(VERIFIED_REVIEWS);
 
 // Aggregate snapshot — synced against the Verified Reviews listing. Update
 // these two numbers when the count crosses a milestone (the widget itself
@@ -46,15 +56,27 @@ const REVIEW_FAQS: FaqEntry[] = [
   {
     question: "Why is your rating different on Verified Reviews, Google and ReviewSolicitors?",
     plain:
-      "Because the three platforms draw on different groups of clients over different periods. Verified Reviews stands at 4.9 from 97, Google at 4.7 from 73, and ReviewSolicitors at 4.8 from 22. Verified Reviews invites clients directly once a matter ends, so it reflects people who actually instructed us. Google is open to anyone with a Google account. None of the three figures is wrong — they're measuring different samples, and a smaller sample moves further on a single review.",
+      `Because the three platforms draw on different groups of clients over different periods, and they do not all count the same way. Verified Reviews stands at ${REVIEW_AVERAGE} from ${REVIEW_RATED_ON} reviews — that average covers the last 12 months, while the listing holds ${REVIEW_TOTAL} reviews in total since November 2025. Google stands at ${GOOGLE_REVIEWS.rating} from ${GOOGLE_REVIEWS.count}, and ReviewSolicitors at ${REVIEWSOLICITORS.rating} from ${REVIEWSOLICITORS.count}, both averaged over everything they hold. Verified Reviews invites clients directly once a matter ends, so it reflects people who actually instructed us. Google is open to anyone with a Google account. None of the figures is wrong — they are measuring different samples over different windows, and a smaller sample moves further on a single review.`,
     answer: (
       <>
-        Because the three platforms draw on different groups of clients over different periods. Verified Reviews
-        stands at <strong>4.9 from 97</strong>, Google at <strong>4.7 from 73</strong>, and ReviewSolicitors at{" "}
-        <strong>4.8 from 22</strong>. Verified Reviews invites clients directly once a matter ends, so it reflects
-        people who actually instructed us. Google is open to anyone with a Google account. None of the three figures
-        is wrong &mdash; they&rsquo;re measuring different samples, and a smaller sample moves further on a single
-        review.
+        Because the three platforms draw on different groups of clients over different periods, and they don&rsquo;t
+        all count the same way. Verified Reviews stands at{" "}
+        <strong>
+          {REVIEW_AVERAGE} from {REVIEW_RATED_ON} reviews
+        </strong>{" "}
+        &mdash; that average covers the last 12 months, while the listing holds <strong>{REVIEW_TOTAL}</strong>{" "}
+        reviews in total since November 2025. Google stands at{" "}
+        <strong>
+          {GOOGLE_REVIEWS.rating} from {GOOGLE_REVIEWS.count}
+        </strong>
+        , and ReviewSolicitors at{" "}
+        <strong>
+          {REVIEWSOLICITORS.rating} from {REVIEWSOLICITORS.count}
+        </strong>
+        , both averaged over everything they hold. Verified Reviews invites clients directly once a matter ends, so
+        it reflects people who actually instructed us. Google is open to anyone with a Google account. None of the
+        figures is wrong &mdash; they&rsquo;re measuring different samples over different windows, and a smaller
+        sample moves further on a single review.
       </>
     ),
   },
@@ -89,15 +111,13 @@ const REVIEW_FAQS: FaqEntry[] = [
   },
 ];
 
-const REVIEW_COUNT = 97;
-const REVIEW_AVERAGE = 4.9;
 
 export const metadata: Metadata = {
   title: "Verified Client Reviews — Abrahams Solicitors",
-  description: `Read all ${REVIEW_COUNT} verified client reviews of Abrahams Solicitors. ${REVIEW_AVERAGE}★ average. Independently verified by Skeepers — no review can be edited or deleted by us.`,
+  description: `Read all ${REVIEW_TOTAL} verified client reviews of Abrahams Solicitors. ${REVIEW_AVERAGE}★ average. Independently verified by Skeepers — no review can be edited or deleted by us.`,
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: `Client Reviews — ${REVIEW_AVERAGE}★ from ${REVIEW_COUNT} verified clients`,
+    title: `Client Reviews — ${REVIEW_AVERAGE}★ from ${REVIEW_RATED_ON} verified clients`,
     description: `Independently verified reviews of Abrahams Solicitors — immigration, housing and personal injury work.`,
     url: PAGE_URL,
     type: "website",
@@ -117,7 +137,7 @@ export default function ReviewsPage() {
           aggregateRating: {
             "@type": "AggregateRating",
             ratingValue: REVIEW_AVERAGE.toFixed(1),
-            reviewCount: REVIEW_COUNT,
+            reviewCount: REVIEW_RATED_ON,
             bestRating: 5,
             worstRating: 1,
           },
@@ -197,7 +217,7 @@ export default function ReviewsPage() {
                   ))}
                 </div>
                 <p className="mt-3 text-sm text-slate-700">
-                  Based on <strong className="text-slate-900">{REVIEW_COUNT} verified reviews</strong>
+                  Based on <strong className="text-slate-900">{REVIEW_RATED_ON} verified reviews</strong>
                 </p>
                 <ul className="mt-4 space-y-1.5 text-xs text-slate-500 leading-snug">
                   <li className="flex items-start gap-1.5">
@@ -233,7 +253,7 @@ export default function ReviewsPage() {
           </h2>
           <p className="mt-3 text-sm text-slate-500 leading-relaxed">
             Once the Skeepers widget is connected, an AI-generated summary of the
-            common themes across all {REVIEW_COUNT} reviews appears here, refreshed
+            common themes across all {REVIEW_TOTAL} reviews appears here, refreshed
             as new feedback arrives.
           </p>
 
@@ -263,7 +283,7 @@ export default function ReviewsPage() {
             <div>
               <p className="text-xs font-bold text-brand-red uppercase tracking-widest mb-2">Verified reviews</p>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                All {REVIEW_COUNT} client reviews
+                All {REVIEW_TOTAL} client reviews
               </h2>
             </div>
             <a

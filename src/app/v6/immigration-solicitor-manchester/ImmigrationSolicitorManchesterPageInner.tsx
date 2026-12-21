@@ -1,5 +1,6 @@
 "use client";
 
+import { VERIFIED_REVIEWS } from "@/lib/review-stats";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -321,7 +322,7 @@ export default function ImmigrationSolicitorManchesterPageInner() {
               <div className="mt-6 flex flex-wrap gap-2">
                 {[
                   { icon: Shield, text: "SRA Regulated #809071" },
-                  { icon: Star, text: "4.9 ★ · 97 verified reviews" },
+                  { icon: Star, text: `${VERIFIED_REVIEWS.rating} ★ · ${VERIFIED_REVIEWS.count} verified reviews` },
                   { icon: PoundSterling, text: "Fixed fees from £750" },
                   { icon: Clock, text: "Appointments from 7:30am–7:30pm" },
                 ].map(p => (
@@ -621,7 +622,7 @@ export default function ImmigrationSolicitorManchesterPageInner() {
                 "Written fixed-fee quote before any work starts",
                 "Remote service across Greater Manchester + Bradford office",
                 "SRA-regulated firm #809071",
-                "4.9 ★ from 97 independently hosted Verified Reviews",
+                `${VERIFIED_REVIEWS.rating} ★ from ${VERIFIED_REVIEWS.count} independently hosted Verified Reviews`,
               ].map(point => (
                 <div key={point} className="flex items-center gap-3">
                   <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0" />
