@@ -61,17 +61,28 @@ export type ReviewSource = {
 };
 
 /**
- * Read from the Google Business Profile directly in Chrome on 11 Dec 2026:
- * 4.8 from 76 reviews (was 4.7 / 73 on 25 Nov, 4.7 / 63 on 19 Oct).
- * Re-read during the testimonials-audit cleanup (see CLAUDE.md
- * "Review content policy" and the 2026-12-11 remove-fake-testimonials PR).
+ * The Bradford listing. Read from the Google Business Profile directly in
+ * Chrome on 22 Dec 2026: 4.8 from 77 reviews (was 4.8 / 76 on 11 Dec,
+ * 4.7 / 73 on 25 Nov, 4.7 / 63 on 19 Oct).
+ *
+ * Read from the listing's own rating elements — two of them, agreeing. Do not
+ * take this figure from Google's AI Overview on the same page: on 21 Dec it
+ * stated a count that the listing itself did not support.
+ *
+ * Google rates this listing all-time, so unlike VERIFIED_REVIEWS below there
+ * is no separate `totalCount`: `count` is both the rating's denominator and
+ * the total.
+ *
+ * Bradford is the only Google listing quoted anywhere on the site. The London
+ * listing is a separate profile and rates 3.0 from 2 reviews (read 21 Dec
+ * 2026); it is deliberately not published. See the note in src/app/layout.tsx.
  */
 export const GOOGLE_REVIEWS: ReviewSource = {
   platform: "Google",
   rating: 4.8,
-  count: 76,
+  count: 77,
   url: "https://search.google.com/local/reviews?placeid=ChIJ8zDryFHne0gRkR-nvRs1aNE",
-  verifiedOn: "2026-12-11",
+  verifiedOn: "2026-12-22",
 };
 
 /**

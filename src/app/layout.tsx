@@ -89,9 +89,10 @@ const jsonLd = {
   // line as "Unit 2c 9, 15 Elthorne Rd", and the lost hyphen is restored here
   // because "9, 15" is not a valid UK street line.
   //
-  // Deliberately no sameAs to that profile: it rates 1.0 from a single review
-  // against Bradford's 4.7 from 73, and the client has not yet decided what to
-  // do about it. Linking the entity to it would surface that rating.
+  // Deliberately no sameAs to that profile: read on 21 Dec 2026 it rates 3.0
+  // from 2 reviews against Bradford's 4.8, and the client has not yet decided
+  // what to do about it. Linking the entity to it would surface that rating.
+  // (It read 1.0 from 1 review when this note was first written.)
   location: [
     {
       "@type": "Place",
@@ -107,11 +108,17 @@ const jsonLd = {
       },
     },
   ],
+  // 17:00, not 17:30. Every other statement of the firm's hours says 5pm:
+  // the footer, the Bradford/Manchester/Essex LocalBusiness blocks, the
+  // sitewide jsonld.tsx, the chat widget's working_hours_end, and the FAQ copy
+  // on about-us and the emergency pages. Google's own listing for the firm
+  // also renders "Mon – Fri: 9:00am – 5:00pm" from the site. This block was
+  // the lone outlier and was corrected on 22 Dec 2026.
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     opens: "09:00",
-    closes: "17:30",
+    closes: "17:00",
   },
   // aggregateRating removed: no verifiable on-site review source backs a
   // ratingValue/reviewCount. Reinstate only with audited review data.
