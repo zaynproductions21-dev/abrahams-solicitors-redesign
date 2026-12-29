@@ -18,7 +18,7 @@ import type { Metadata } from "next";
 import SkilledWorkerWizardPageInner from "./SkilledWorkerWizardPageInner";
 
 export const metadata: Metadata = {
-  title: "Skilled Worker Visa Triage Wizard | UK Sponsorship Help | Abrahams",
+  title: { absolute: "Skilled Worker Visa Triage Wizard | UK Sponsorship Help" },
   description:
     "Free Skilled Worker visa triage wizard. Five plain-English questions, instant routing to the right next step — sponsor revoked, overstayer, switching, extension, ILR. SRA-regulated firm #809071. Reviewed by Imran Shah (SRA #509359).",
   alternates: {

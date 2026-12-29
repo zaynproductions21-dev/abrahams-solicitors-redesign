@@ -31,6 +31,9 @@ const immigrationLinks = [
 
 const otherLinks = [
   { label: "Housing Disrepair", href: "/housing-disrepair/" },
+  { label: "Damp & Mould Claims", href: "/damp-and-mould-claim/" },
+  { label: "Leaks & Water Damage", href: "/leaks-and-water-damage/" },
+  { label: "Pest Infestation Claims", href: "/pest-infestation-claim/" },
   { label: "Workplace Accidents", href: "/accidents-at-work/" },
   { label: "Road Traffic Claims", href: "/car-accidents-claims/" },
   { label: "Serious Injury", href: "/serious-injury-claims/" },

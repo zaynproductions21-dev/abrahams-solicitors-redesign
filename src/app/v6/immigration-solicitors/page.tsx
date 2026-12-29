@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   // Rating paired with its own denominator, from review-stats.ts. Was
   // "4.9★ from 97", which the listing does not support (the 4.9 covers 63
   // reviews from the last 12 months; 97 is the all-time total).
-  title: `UK Immigration Solicitors — SRA-Regulated, ${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} Reviews | Abrahams`,
+  title: { absolute: `UK Immigration Solicitors | ${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} Reviews | Abrahams` },
   description:
     `UK immigration solicitors. SRA-regulated firm #809071. Direct solicitor access — no call centres. Fixed fees from £750. ${VERIFIED_REVIEWS.rating}★ from ${VERIFIED_REVIEWS.count} verified reviews. Free 30-min consultation with named solicitor.`,
   alternates: {

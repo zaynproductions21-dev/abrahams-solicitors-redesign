@@ -802,6 +802,7 @@ function Requirements() {
             <Link href="/civil-partnership-visa/" className="text-brand-red font-semibold hover:underline">Civil partnership visa &rarr;</Link>
             <Link href="/uk-partner-visa-extension/" className="text-brand-red font-semibold hover:underline">Partner visa extension &rarr;</Link>
             <Link href="/uk-spouse-visa-solicitors/" className="text-brand-red font-semibold hover:underline">Full requirements guide &rarr;</Link>
+            <Link href="/uk-spouse-visa-from-us/" className="text-brand-red font-semibold hover:underline">Spouse visa for Americans &rarr;</Link>
           </div>
         </div>
 

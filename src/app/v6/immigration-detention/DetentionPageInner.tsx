@@ -239,6 +239,16 @@ export default function DetentionPageInner() {
               <ArrowRight className="h-5 w-5 text-slate-400 group-hover:text-brand-red shrink-0 mt-1" />
             </Link>
           </div>
+
+          {/* Contextual links into the detention guides, which nothing outside
+              their own cluster linked to. */}
+          <p className="mt-8 text-sm font-bold text-slate-900">Guides to detention, bail and enforcement</p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <Link href="/is91r-notice-of-detention/" className="text-brand-red font-semibold hover:underline">The IS91R detention notice &rarr;</Link>
+            <Link href="/bail401-immigration-bail/" className="text-brand-red font-semibold hover:underline">Applying for immigration bail &rarr;</Link>
+            <Link href="/detained-duty-advice-scheme/" className="text-brand-red font-semibold hover:underline">Free legal advice in detention &rarr;</Link>
+            <Link href="/immigration-dawn-raids/" className="text-brand-red font-semibold hover:underline">Your rights in a dawn raid &rarr;</Link>
+          </div>
         </div>
       </section>
 

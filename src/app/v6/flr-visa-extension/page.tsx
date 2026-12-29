@@ -25,7 +25,7 @@ import type { Metadata } from "next";
 import FlrVisaExtensionPageInner from "./FlrVisaExtensionPageInner";
 
 export const metadata: Metadata = {
-  title: "FLR(M) Visa Extension Solicitors | Fixed Fee | Abrahams",
+  title: { absolute: "FLR(M) Visa Extension Solicitors | Fixed Fee | Abrahams" },
   description:
     "FLR(M) visa extension solicitors. Fixed fees from £900. Speak to a named solicitor directly — no call centres. SRA regulated #809071. Free 15-min scoping call.",
   alternates: {

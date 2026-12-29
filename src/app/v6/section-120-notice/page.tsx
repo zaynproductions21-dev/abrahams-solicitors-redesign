@@ -10,7 +10,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "What Is a Section 120 Notice? One-Stop Notice Explained | Abrahams",
+  title: { absolute: "What Is a Section 120 Notice? One-Stop Notice Explained" },
   description:
     "A Section 120 (one-stop) notice requires you to state every reason you should be allowed to stay in the UK. What it means, your deadline, and what to do. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/section-120-notice/" },

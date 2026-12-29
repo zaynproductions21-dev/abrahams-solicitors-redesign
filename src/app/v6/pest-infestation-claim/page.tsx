@@ -21,7 +21,7 @@ import PestInfestationPageInner from "./PestInfestationPageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/pest-infestation-claim/";
 
 export const metadata: Metadata = {
-  title: "Pest and vermin infestation in a rental — compensation claim | Abrahams",
+  title: { absolute: "Pest and vermin infestation in a rental — compensation claim" },
   description:
     "Rats, mice, cockroaches or bedbugs the landlord has ignored? Specialist housing solicitors — unfit for habitation claims under the Homes (Fitness) Act 2018. Callback within the hour. SRA #809071.",
   alternates: { canonical: PAGE_URL },

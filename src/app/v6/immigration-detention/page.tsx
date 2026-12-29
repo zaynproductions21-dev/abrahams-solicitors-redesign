@@ -21,7 +21,7 @@ import DetentionPageInner from "./DetentionPageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/immigration-detention/";
 
 export const metadata: Metadata = {
-  title: "UK immigration detention solicitor — same-day bail applications | Abrahams",
+  title: { absolute: "Immigration Detention Solicitor — Same-Day Bail Applications" },
   description:
     "Someone held at a UK Immigration Removal Centre, port, or by Immigration Enforcement? A specialist immigration solicitor will call you back today. Hardial Singh assessment, bail applications, judicial review. SRA #809071.",
   alternates: { canonical: PAGE_URL },

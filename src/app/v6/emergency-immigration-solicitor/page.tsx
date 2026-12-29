@@ -49,7 +49,7 @@ import {
 } from "./variants";
 
 export const metadata: Metadata = {
-  title: "Emergency Immigration Solicitor — 24/7 UK Help | Abrahams",
+  title: { absolute: "Emergency Immigration Solicitor — 24/7 UK Help | Abrahams" },
   description:
     "24-hour emergency immigration solicitors. Expired visas, detention, removal directions, refused visas, dawn raids. SRA-regulated firm #809071. First call free. Out-of-hours including bank holidays.",
   alternates: {

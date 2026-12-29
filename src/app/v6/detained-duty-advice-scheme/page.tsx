@@ -10,7 +10,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "The Detained Duty Advice Scheme (DDAS): Free Detention Advice | Abrahams",
+  title: { absolute: "Detained Duty Advice Scheme (DDAS): Free Detention Advice" },
   description:
     "The Detained Duty Advice Scheme (DDAS) gives people in UK immigration removal centres access to free, independent legal advice. How it works and how to get further help. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/detained-duty-advice-scheme/" },

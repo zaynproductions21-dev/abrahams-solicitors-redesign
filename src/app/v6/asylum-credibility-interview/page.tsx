@@ -9,7 +9,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "The Asylum Substantive Interview & Credibility Assessment | Abrahams",
+  title: { absolute: "The Asylum Substantive Interview & Credibility Assessment" },
   description:
     "The substantive asylum interview is where the Home Office assesses your claim and your credibility. What to expect and how to prepare. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/asylum-credibility-interview/" },

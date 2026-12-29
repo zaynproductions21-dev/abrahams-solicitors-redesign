@@ -20,7 +20,7 @@ import RemovalDirectionsPageInner from "./RemovalDirectionsPageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/removal-directions-urgent/";
 
 export const metadata: Metadata = {
-  title: "Removal directions or refusal letter? Same-day legal advice | Abrahams",
+  title: { absolute: "Removal directions or refusal letter? Same-day legal advice" },
   description:
     "Removal directions, refusal letter, or deadline looming? Specialist immigration solicitors assess challenge routes — administrative review, appeal, judicial review. Callback within the hour. SRA #809071.",
   alternates: { canonical: PAGE_URL },

@@ -31,7 +31,7 @@ import type { Metadata } from "next";
 import AdequateMaintenanceCalculatorPageInner from "./AdequateMaintenanceCalculatorPageInner";
 
 export const metadata: Metadata = {
-  title: "Adequate Maintenance Calculator — Spouse Visa Alternative to £29,000 | Abrahams",
+  title: { absolute: "Adequate Maintenance Calculator — UK Spouse Visa | Abrahams" },
   description:
     "UK adequate maintenance calculator for spouse and partner visas. If your UK sponsor receives PIP, DLA, Carer's Allowance or other qualifying benefits, the £29,000 financial requirement may not apply. Check in 60 seconds. SRA-regulated.",
   alternates: {

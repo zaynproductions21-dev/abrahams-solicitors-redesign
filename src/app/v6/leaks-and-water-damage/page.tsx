@@ -17,7 +17,7 @@ import LeaksAndWaterDamagePageInner from "./LeaksAndWaterDamagePageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/leaks-and-water-damage/";
 
 export const metadata: Metadata = {
-  title: "Leaks and water damage in a rental — compensation claim | Abrahams Solicitors",
+  title: { absolute: "Leaks and water damage in a rental — compensation claim" },
   description:
     "Roof leak, burst pipe, damaged ceiling? Specialist housing disrepair solicitors — compensation plus enforced repairs under Section 11 Landlord and Tenant Act 1985. Callback within the hour. SRA #809071.",
   alternates: { canonical: PAGE_URL },
