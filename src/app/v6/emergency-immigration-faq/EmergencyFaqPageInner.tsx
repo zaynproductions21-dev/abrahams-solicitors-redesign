@@ -42,8 +42,8 @@ type FaqCategory = {
   title: string;
   blurb: string;
   items: FaqItem[];
-  // Optional contextual link to the full scenario sub-page for this category.
-  related?: { href: string; label: string };
+  // Optional contextual links to the full guides for this category.
+  related?: { href: string; label: string }[];
 };
 
 const CATEGORIES: FaqCategory[] = [
@@ -51,7 +51,12 @@ const CATEGORIES: FaqCategory[] = [
     id: "detention",
     icon: Building2,
     title: "Detention at a removal centre",
-    related: { href: "/immigration-detention/", label: "Full guide: someone has been detained — what happens now" },
+    related: [
+      { href: "/immigration-detention/", label: "Full guide: someone has been detained — what happens now" },
+      { href: "/is91r-notice-of-detention/", label: "What the IS91R notice of detention means" },
+      { href: "/bail401-immigration-bail/", label: "How immigration bail and the BAIL401 form work" },
+      { href: "/detained-duty-advice-scheme/", label: "Free advice under the Detained Duty Advice Scheme" },
+    ],
     blurb:
       "Rights from the moment of detention, the IS91R form, the Detained Duty Advice Scheme, bail applications, and visits.",
     items: [
@@ -85,6 +90,9 @@ const CATEGORIES: FaqCategory[] = [
     id: "dawn-raids",
     icon: Home,
     title: "Dawn raids & Immigration Enforcement",
+    related: [
+      { href: "/immigration-dawn-raids/", label: "Full guide: your rights in an immigration dawn raid" },
+    ],
     blurb:
       "Warrants, your rights at the door, the right to silence, and what to do during an enforcement visit.",
     items: [
@@ -110,7 +118,9 @@ const CATEGORIES: FaqCategory[] = [
     id: "removal-injunctions",
     icon: Plane,
     title: "Removal directions & emergency injunctions",
-    related: { href: "/removal-directions-urgent/", label: "Full guide: I have a letter saying I must leave — my options" },
+    related: [
+      { href: "/removal-directions-urgent/", label: "Full guide: I have a letter saying I must leave — my options" },
+    ],
     blurb:
       "What removal directions are, how much notice the Home Office gives, the routes to stop a removal, and what an injunction can do.",
     items: [
@@ -140,7 +150,9 @@ const CATEGORIES: FaqCategory[] = [
     id: "overstayers",
     icon: FileWarning,
     title: "Expired visas & overstayers",
-    related: { href: "/visa-expired-urgent/", label: "Full guide: my UK visa has expired — what are my options" },
+    related: [
+      { href: "/visa-expired-urgent/", label: "Full guide: my UK visa has expired — what are my options" },
+    ],
     blurb:
       "Paragraph 39E, re-entry bans, voluntary returns, and the narrow window where in-country applications are still possible.",
     items: [
@@ -166,6 +178,10 @@ const CATEGORIES: FaqCategory[] = [
     id: "refusals-appeals",
     icon: Gavel,
     title: "Refusals, appeals & judicial review",
+    related: [
+      { href: "/section-120-notice/", label: "What a Section 120 (one-stop) notice asks you to do" },
+      { href: "/asylum-credibility-interview/", label: "How the asylum interview and credibility assessment work" },
+    ],
     blurb:
       "Appeal deadlines, fresh claims under Paragraph 353, judicial review timelines, and the Pre-Action Protocol.",
     items: [
@@ -239,12 +255,15 @@ function CategoryAccordion({ cat, openId, setOpenId }: { cat: FaqCategory; openI
             <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">{cat.title}</h2>
             <p className="mt-1 text-sm text-slate-500 leading-snug">{cat.blurb}</p>
             {cat.related && (
-              <Link
-                href={cat.related.href}
-                className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-red hover:underline"
-              >
-                {cat.related.label} &rarr;
-              </Link>
+              <ul className="mt-2 space-y-1.5">
+                {cat.related.map((r) => (
+                  <li key={r.href}>
+                    <Link href={r.href} className="text-sm font-semibold text-brand-red hover:underline">
+                      {r.label} &rarr;
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </div>

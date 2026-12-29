@@ -45,7 +45,7 @@ import { HDR_HERO_VARIANTS, HDR_HERO_COOKIE, type HdrHeroVariant } from "./varia
 // Both axes changed on 2026-06-02 per QS audit + Imran's customer-fit
 // filter ("only council + HA leads convert").
 export const metadata: Metadata = {
-  title: "Council & Housing Association Disrepair Solicitors | No Win No Fee | Abrahams",
+  title: { absolute: "Housing Disrepair Solicitors | Council & HA | No Win No Fee" },
   description:
     "Specialist housing disrepair solicitors for Council and Housing Association tenants. Damp, mould, leaks, broken heating — no win no fee compensation claims. SRA-regulated firm #809071. Free case check.",
   alternates: {

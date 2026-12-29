@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ImmigrationSolicitorEssexPageInner from "./ImmigrationSolicitorEssexPageInner";
 
 export const metadata: Metadata = {
-  title: "Immigration Solicitor Essex — SRA Regulated, Fixed Fees | Abrahams",
+  title: { absolute: "Immigration Solicitors Essex | Fixed Fees | Abrahams" },
   description:
     "Immigration solicitors serving Essex. SRA-regulated firm #809071. Direct solicitor access — no call centres. Fixed fees from £750. London office. Free 30-min consultation.",
   alternates: {

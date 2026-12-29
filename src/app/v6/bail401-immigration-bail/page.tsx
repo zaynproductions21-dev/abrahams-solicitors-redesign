@@ -9,7 +9,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "Immigration Bail & the BAIL401 Application Explained | Abrahams",
+  title: { absolute: "Immigration Bail & the BAIL401 Application Explained" },
   description:
     "BAIL401 is the form used to apply for immigration bail to the First-tier Tribunal. How immigration bail works, what helps an application, and how a solicitor can help. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/bail401-immigration-bail/" },

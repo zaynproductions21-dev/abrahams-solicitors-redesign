@@ -9,7 +9,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "IS91R: The Notice of Immigration Detention Explained | Abrahams",
+  title: { absolute: "IS91R: The Notice of Immigration Detention Explained" },
   description:
     "An IS91R is the notice that tells a detained person why they are being held under immigration powers. What it means, why it matters, and what you can do. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/is91r-notice-of-detention/" },

@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 import EmergencyFaqPageInner from "./EmergencyFaqPageInner";
 
 export const metadata: Metadata = {
-  title: "Emergency Immigration FAQ — Detention, Removal, Dawn Raids | Abrahams",
+  title: { absolute: "Emergency Immigration FAQ — Detention, Removal, Dawn Raids" },
   description:
     "Plain-English answers to UK immigration emergency questions: detention rights, removal directions, dawn raids, expired visas, refused visas, appeals, injunctions, legal aid, costs. Reviewed by Imran Shah (SRA #509359).",
   alternates: {

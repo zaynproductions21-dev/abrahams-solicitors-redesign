@@ -91,6 +91,30 @@ export const RELATED_GUIDANCE: Record<string, RelatedLink[]> = {
     },
   ],
 
+  // ── Into the asylum and spouse guides nothing else linked to ───────────
+  "asylum-applications": [
+    {
+      lead: "Most asylum decisions turn on the substantive interview, where the Home Office tests whether your account is credible.",
+      href: "/asylum-credibility-interview/",
+      anchor: "The asylum interview and credibility assessment",
+      trail: "explains what is asked, how answers are assessed and how to prepare.",
+    },
+    {
+      lead: "You may also be asked to set out every reason you have for staying in the UK.",
+      href: "/section-120-notice/",
+      anchor: "What a Section 120 notice means",
+      trail: "covers what to include and why leaving something out can cause problems later.",
+    },
+  ],
+  "uk-spouse-visa-solicitors": [
+    {
+      lead: "Applying from the United States?",
+      href: "/uk-spouse-visa-from-us/",
+      anchor: "Our UK spouse visa guide for Americans",
+      trail: "covers the process for US citizens joining a partner in the UK.",
+    },
+  ],
+
   // ── Visit cluster: /uk-visit-visa/ is the hub ──────────────────────────
   "uk-visit-visa": [
     {

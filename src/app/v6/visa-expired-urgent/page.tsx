@@ -23,7 +23,7 @@ import VisaExpiredPageInner from "./VisaExpiredPageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/visa-expired-urgent/";
 
 export const metadata: Metadata = {
-  title: "My UK visa has expired — same-day legal advice | Abrahams Solicitors",
+  title: { absolute: "My UK visa has expired — same-day legal advice | Abrahams" },
   description:
     "Expired UK visa or overstayed? A specialist immigration solicitor will call you back today. Para 39E and section 3C routes assessed — no judgement, no up-front fee. SRA #809071.",
   alternates: { canonical: PAGE_URL },

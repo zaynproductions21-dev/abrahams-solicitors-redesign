@@ -113,7 +113,7 @@ const REVIEW_FAQS: FaqEntry[] = [
 
 
 export const metadata: Metadata = {
-  title: "Verified Client Reviews — Abrahams Solicitors",
+  title: { absolute: "Verified Client Reviews | Abrahams Solicitors" },
   description: `Read all ${REVIEW_TOTAL} verified client reviews of Abrahams Solicitors. ${REVIEW_AVERAGE}★ average. Independently verified by Skeepers — no review can be edited or deleted by us.`,
   alternates: { canonical: PAGE_URL },
   openGraph: {

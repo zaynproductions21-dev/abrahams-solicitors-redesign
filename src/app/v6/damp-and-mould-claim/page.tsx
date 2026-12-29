@@ -22,7 +22,7 @@ import DampAndMouldPageInner from "./DampAndMouldPageInner";
 const PAGE_URL = "https://www.abrahamssolicitors.co.uk/damp-and-mould-claim/";
 
 export const metadata: Metadata = {
-  title: "Damp and mould compensation — no win, no fee claim | Abrahams Solicitors",
+  title: { absolute: "Damp and mould compensation claims — no win, no fee" },
   description:
     "Council or housing association ignoring damp and mould? Specialist housing solicitors — compensation and repairs enforced under Section 11 LTA 1985 and Awaab's Law. Callback within the hour. SRA #809071.",
   alternates: { canonical: PAGE_URL },

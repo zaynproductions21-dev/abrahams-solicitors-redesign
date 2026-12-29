@@ -10,7 +10,7 @@ import { LegalPage } from "@/components/v6/legal-page";
 import { JsonLd, faqPageSchema, breadcrumbSchema } from "@/components/v6/jsonld";
 
 export const metadata: Metadata = {
-  title: "Immigration Dawn Raids: Your Rights and What to Do | Abrahams",
+  title: { absolute: "Immigration Dawn Raids: Your Rights and What to Do" },
   description:
     "Immigration Enforcement can visit homes and businesses, often early in the morning. Know your rights during a dawn raid and what to do — and what not to do. SRA-regulated firm #809071.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/immigration-dawn-raids/" },

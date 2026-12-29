@@ -31,7 +31,7 @@ import type { Metadata } from "next";
 import SpouseVisaFromUSPageInner from "./SpouseVisaFromUSPageInner";
 
 export const metadata: Metadata = {
-  title: "UK Spouse Visa for Americans — Fixed Fee from £900 | Abrahams Solicitors",
+  title: { absolute: "UK Spouse Visa for Americans — Fixed Fee from £900" },
   description:
     "UK partner visa solicitors for Americans applying from the US. Fixed-scope fees from £900. SRA-regulated firm #809071. Free 15-min scoping call with a UK-qualified solicitor.",
   alternates: {

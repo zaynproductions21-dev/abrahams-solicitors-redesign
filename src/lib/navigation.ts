@@ -45,6 +45,9 @@ export const navigation: NavItem[] = [
     href: "/housing-disrepair/",
     children: [
       { label: "Housing Disrepair Claims", href: "/housing-disrepair/" },
+      { label: "Damp & Mould Claims", href: "/damp-and-mould-claim/" },
+      { label: "Leaks & Water Damage Claims", href: "/leaks-and-water-damage/" },
+      { label: "Pest Infestation Claims", href: "/pest-infestation-claim/" },
     ],
   },
   { label: "About Us", href: "/about-us/" },

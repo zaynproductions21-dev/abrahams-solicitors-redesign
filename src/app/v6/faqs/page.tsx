@@ -38,7 +38,7 @@ const REVIEWER = team.find(t => t.slug === "imran-shah")!;
 // The page was a client component, so it could not export metadata and
 // inherited the root layout's immigration-focused title.
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions | Abrahams Solicitors",
+  title: { absolute: "Frequently Asked Questions | Abrahams Solicitors" },
   description:
     "Plain-English answers on immigration, housing disrepair, fees and funding, and what working with an SRA-regulated solicitor actually involves. Reviewed by a qualified solicitor.",
   alternates: { canonical: "https://www.abrahamssolicitors.co.uk/faqs/" },
