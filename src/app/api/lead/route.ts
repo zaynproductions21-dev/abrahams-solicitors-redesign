@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isSpamSubmission } from "@/lib/spam";
 import { sendEnquiryEmails, sendSyncFailureAlert } from "@/lib/email";
-import { appendEnquiry, ENQUIRIES_HOUSING, ENQUIRIES_IMMIGRATION } from "@/lib/publishos-db";
+import { appendEnquiry, ENQUIRIES_HOUSING, ENQUIRIES_IMMIGRATION, publishosHeaders } from "@/lib/publishos-db";
 import { MARKETING_OPT_IN_TEXT } from "@/lib/marketing-consent";
 
 const SALESHUB_ENDPOINT = "https://app.saleshubcloud.com/api/webhook/form-submission";
@@ -383,7 +383,7 @@ export async function POST(req: NextRequest) {
     };
     smsPromise = fetch("https://publishos-eosin.vercel.app/api/pipeline/sms", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: publishosHeaders(),
       body: JSON.stringify({
         leadData: {
           clientId: ABRAHAMS_CLIENT_ID,
