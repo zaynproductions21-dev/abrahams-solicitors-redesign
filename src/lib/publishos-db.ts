@@ -41,7 +41,8 @@ const API_BASE = "https://publishos-eosin.vercel.app/api/db";
 export const ENQUIRIES_IMMIGRATION = "abrahams_enquiries";
 export const ENQUIRIES_HOUSING = "abrahams_housing_enquiries";
 
-function headers(): Record<string, string> {
+/** JSON headers for any PublishOS call, with the internal secret when it is set. */
+export function publishosHeaders(): Record<string, string> {
   const secret = process.env.POS_INTERNAL_SECRET;
   return {
     "Content-Type": "application/json",
@@ -76,7 +77,7 @@ export async function appendEnquiry(
   try {
     const res = await fetch(url, {
       method: "POST",
-      headers: headers(),
+      headers: publishosHeaders(),
       body: JSON.stringify(record),
       cache: "no-store",
     });
@@ -103,7 +104,7 @@ async function appendViaReplace(
   record: Record<string, unknown>,
 ): Promise<AppendResult> {
   try {
-    const existingRes = await fetch(url, { cache: "no-store", headers: headers() });
+    const existingRes = await fetch(url, { cache: "no-store", headers: publishosHeaders() });
     // A failed read must NOT become an empty collection here. Give up instead:
     // PublishOS would refuse the shrinking write anyway, and reporting the
     // failure is more use than a 409 in a log nobody reads.
@@ -118,7 +119,7 @@ async function appendViaReplace(
     const updated = [...(Array.isArray(existing) ? existing : []), record];
     const res = await fetch(url, {
       method: "POST",
-      headers: headers(),
+      headers: publishosHeaders(),
       body: JSON.stringify(updated),
       cache: "no-store",
     });
@@ -146,7 +147,7 @@ export type ReadResult<T> =
  */
 export async function readCollection<T>(collection: string): Promise<ReadResult<T>> {
   try {
-    const res = await fetch(`${API_BASE}/${collection}`, { cache: "no-store", headers: headers() });
+    const res = await fetch(`${API_BASE}/${collection}`, { cache: "no-store", headers: publishosHeaders() });
     if (!res.ok) {
       const hint = res.status === 401 || res.status === 403
         ? "PublishOS refused the read. Set POS_INTERNAL_SECRET in this project to the value PublishOS holds."
